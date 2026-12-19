@@ -1,0 +1,418 @@
+{
+	"lazyCodeLoading": "requiredComponents",
+	"easycom": {
+		"autoscan": true,
+		"custom": {
+			"^uni-(.*)": "@dcloudio/uni-ui/lib/uni-$1/uni-$1.vue",
+			"^y-(.*)": "@/uni_modules/y-$1/components/y-$1.vue"
+		}
+	},
+	"pages": [
+		{
+			"path": "pages/customer/home",
+			"style": {
+				"navigationStyle": "custom",
+				"navigationBarTitleText": "回收服务"
+			}
+		},
+		{
+			"path": "pages/customer/orders",
+			"style": {
+				"navigationBarTitleText": "我的订单",
+				"enablePullDownRefresh": false
+			}
+		},
+		{
+			"path": "pages/customer/mine",
+			"style": {
+				"navigationBarTitleText": "我的",
+				"enablePullDownRefresh": false,
+				"navigationStyle": "custom"
+			}
+		},
+		{
+			"path": "pages/customer/personal-info",
+			"style": {
+				"navigationBarTitleText": "个人信息",
+				"enablePullDownRefresh": false
+			}
+		},
+		{
+			"path": "pages/customer/nickname-edit",
+			"style": {
+				"navigationBarTitleText": "修改昵称",
+				"enablePullDownRefresh": false
+			}
+		},
+		{
+			"path": "pages/customer/avatar-edit",
+			"style": {
+				"navigationBarTitleText": "更换头像",
+				"enablePullDownRefresh": false
+			}
+		},
+		{
+			"path": "pages/customer/help-center",
+			"style": {
+				"navigationBarTitleText": "帮助中心",
+				"enablePullDownRefresh": false
+			}
+		},
+		{
+			"path": "pages/customer/settings",
+			"style": {
+				"navigationBarTitleText": "设置",
+				"enablePullDownRefresh": false
+			}
+		},
+		{
+			"path": "pages/customer/login",
+			"style": {
+				"navigationBarTitleText": "登录",
+				"navigationStyle": "custom"
+			}
+		},
+		{
+			"path": "pages/customer/service-agreement",
+			"style": {
+				"navigationBarTitleText": "服务协议",
+				"enablePullDownRefresh": false
+			}
+		},
+		{
+			"path": "pages/customer/privacy-policy",
+			"style": {
+				"navigationBarTitleText": "隐私政策",
+				"enablePullDownRefresh": false
+			}
+		},
+		{
+			"path": "pages/customer/env-gold",
+			"style": {
+				"navigationBarTitleText": "环保金兑换",
+				"enablePullDownRefresh": false
+			}
+		},
+		{
+			"path": "pages/customer/env-gold-detail",
+			"style": {
+				"navigationBarTitleText": "环保金明细",
+				"enablePullDownRefresh": false
+			}
+		},
+		{
+			"path": "pages/customer/env-gold-overview",
+			"style": {
+				"navigationBarTitleText": "环保金概览",
+				"enablePullDownRefresh": false
+			}
+		},
+		{
+			"path": "pages/customer/door-recycle",
+			"style": {
+				"navigationBarTitleText": "预约上门回收",
+				"enablePullDownRefresh": false
+			}
+		},
+		{
+			"path": "pages/customer/door-appointment",
+			"style": {
+				"navigationBarTitleText": "预约取件",
+				"enablePullDownRefresh": false
+			}
+		},
+		{
+			"path": "pages/customer/address-select",
+			"style": {
+				"navigationBarTitleText": "选择取件地址",
+				"enablePullDownRefresh": false
+			}
+		},
+		{
+			"path": "pages/customer/address-manage",
+			"style": {
+				"navigationBarTitleText": "地址管理",
+				"enablePullDownRefresh": false
+			}
+		},
+		{
+			"path": "pages/customer/address-form",
+			"style": {
+				"navigationBarTitleText": "添加地址",
+				"enablePullDownRefresh": false
+			}
+		},
+		{
+			"path": "pages/customer/door-success",
+			"style": {
+				"navigationBarTitleText": "预约完成",
+				"enablePullDownRefresh": false
+			}
+		},
+		{
+			"path": "pages/customer/nearby-devices",
+			"style": {
+				"navigationBarTitleText": "附近回收点",
+				"enablePullDownRefresh": false
+			}
+		},
+		{
+			"path": "pages/customer/device-detail",
+			"style": {
+				"navigationBarTitleText": "回收点详情",
+				"enablePullDownRefresh": false
+			}
+		},
+		{
+			"path": "pages/customer/news-list",
+			"style": {
+				"navigationBarTitleText": "动态资讯",
+				"enablePullDownRefresh": false
+			}
+		},
+		{
+			"path": "pages/customer/news-detail",
+			"style": {
+				"navigationBarTitleText": "资讯详情",
+				"enablePullDownRefresh": false
+			}
+		}
+	],
+	"globalStyle": {
+		"navigationBarTextStyle": "black",
+		"navigationBarTitleText": "uni-app",
+		"navigationBarBackgroundColor": "#F8F8F8",
+		"backgroundColor": "#F8F8F8"
+	},
+	"tabBar": {
+		"color": "#858585",
+		"selectedColor": "#07c160",
+		"borderStyle": "black",
+		"backgroundColor": "#ffffff",
+		"list": [
+			{
+				"pagePath": "pages/customer/home",
+				"iconPath": "static/images/tabbar/home-icon.png",
+				"selectedIconPath": "static/images/tabbar/home-icon-h.png",
+				"text": "首页"
+			},
+			{
+				"pagePath": "pages/customer/news-list",
+				"iconPath": "static/images/tabbar/list-icon.png",
+				"selectedIconPath": "static/images/tabbar/list-icon-h.png",
+				"text": "动态"
+			},
+			{
+				"pagePath": "pages/customer/orders",
+				"iconPath": "static/images/tabbar/list-icon.png",
+				"selectedIconPath": "static/images/tabbar/list-icon-h.png",
+				"text": "订单"
+			},
+			{
+				"pagePath": "pages/customer/mine",
+				"iconPath": "static/images/tabbar/mine-icon.png",
+				"selectedIconPath": "static/images/tabbar/mine-icon-h.png",
+				"text": "我的"
+			}
+		]
+	},
+	"subPackages": [
+		{
+			"root": "pages/support",
+			"pages": [
+				{
+					"path": "feedback/feedback-form",
+					"style": {
+						"navigationBarTitleText": "意见反馈",
+						"enablePullDownRefresh": false,
+						"navigationBarBackgroundColor": "#fff"
+					}
+				},
+				{
+					"path": "feedback/feedback-list",
+					"style": {
+						"navigationBarTitleText": "反馈记录",
+						"enablePullDownRefresh": false,
+						"navigationBarBackgroundColor": "#fff"
+					}
+				}
+			]
+		},
+		{
+			"root": "pages/worker",
+			"pages": [
+				{
+					"path": "mine",
+					"style": {
+						"navigationStyle": "custom",
+						"navigationBarTitleText": "骑手我的"
+					}
+				},
+				{
+					"path": "maintenance-home",
+					"style": {
+						"navigationStyle": "custom",
+						"navigationBarTitleText": "首页"
+					}
+				},
+				{
+					"path": "maintenance-hold",
+					"style": {
+						"navigationStyle": "custom",
+						"navigationBarTitleText": "挂起"
+					}
+				},
+				{
+					"path": "maintenance-repair",
+					"style": {
+						"navigationStyle": "custom",
+						"navigationBarTitleText": "故障修复"
+					}
+				},
+				{
+					"path": "maintenance-settings",
+					"style": {
+						"navigationStyle": "custom",
+						"navigationBarTitleText": "设置"
+					}
+				},
+				{
+					"path": "maintenance-privacy",
+					"style": {
+						"navigationStyle": "custom",
+						"navigationBarTitleText": "隐私政策"
+					}
+				},
+				{
+					"path": "income",
+					"style": {
+						"navigationBarTitleText": "待接单",
+						"navigationStyle": "custom",
+						"enablePullDownRefresh": false
+					}
+				},
+				{
+					"path": "wallet",
+					"style": {
+						"navigationBarTitleText": "账户余额",
+						"navigationStyle": "custom",
+						"enablePullDownRefresh": false
+					}
+				},
+				{
+					"path": "withdraw",
+					"style": {
+						"navigationBarTitleText": "申请提现",
+						"navigationStyle": "custom",
+						"enablePullDownRefresh": false
+					}
+				},
+				{
+					"path": "order-detail",
+					"style": {
+						"navigationBarTitleText": "订单详情",
+						"enablePullDownRefresh": false
+					}
+				},
+				{
+					"path": "login",
+					"style": {
+						"navigationStyle": "custom",
+						"navigationBarTitleText": "骑手登录"
+					}
+				},
+				{
+					"path": "forgot-password",
+					"style": {
+						"navigationStyle": "custom",
+						"navigationBarTitleText": "忘记密码"
+					}
+				},
+				{
+					"path": "open-password",
+					"style": {
+						"navigationStyle": "custom",
+						"navigationBarTitleText": "修改开箱密码"
+					}
+				},
+				{
+					"path": "help-center",
+					"style": {
+						"navigationStyle": "custom",
+						"navigationBarTitleText": "帮助中心"
+					}
+				},
+				{
+					"path": "my-devices",
+					"style": {
+						"navigationStyle": "custom",
+						"navigationBarTitleText": "我的回收机"
+					}
+				},
+				{
+					"path": "my-orders",
+					"style": {
+						"navigationStyle": "custom",
+						"navigationBarTitleText": "已完成订单"
+					}
+				},
+				{
+					"path": "pickup",
+					"style": {
+						"navigationStyle": "custom",
+						"navigationBarTitleText": "立即取货"
+					}
+				},
+				{
+					"path": "depot-delivery",
+					"style": {
+						"navigationStyle": "custom",
+						"navigationBarTitleText": "交投点入库"
+					}
+				},
+				{
+					"path": "depot-orders",
+					"style": {
+						"navigationStyle": "custom",
+						"navigationBarTitleText": "我的交货单"
+					}
+				},
+				{
+					"path": "special-report",
+					"style": {
+						"navigationStyle": "custom",
+						"navigationBarTitleText": "特殊订单申报"
+					}
+				},
+				{
+					"path": "special-report-form",
+					"style": {
+						"navigationStyle": "custom",
+						"navigationBarTitleText": "填写申报"
+					}
+				},
+				{
+					"path": "special-report-records",
+					"style": {
+						"navigationStyle": "custom",
+						"navigationBarTitleText": "申报记录"
+					}
+				},
+				{
+					"path": "special-report-detail",
+					"style": {
+						"navigationStyle": "custom",
+						"navigationBarTitleText": "申报详情"
+					}
+				},
+				{
+					"path": "special-report-related",
+					"style": {
+						"navigationStyle": "custom",
+						"navigationBarTitleText": "异常申报订单"
+					}
+				}
+			]
+		}
+	]
+}
