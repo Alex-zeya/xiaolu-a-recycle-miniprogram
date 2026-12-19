@@ -37,13 +37,13 @@
   import { ref } from 'vue';
   import { onShow } from '@dcloudio/uni-app';
   import { workerApi } from './worker-api';
-  import { getCachedBrandConfig, refreshBrandConfig } from '@/lib/brand-config';
+  import { APP_NAME, getCachedBrandConfig, refreshBrandConfig } from '@/lib/brand-config';
 
   const phone = ref('');
   const password = ref('');
   const loading = ref(false);
   const agreed = ref(false);
-  const workerLoginTitle = ref(getCachedBrandConfig().workerLoginTitle || getCachedBrandConfig().brandName || '');
+  const workerLoginTitle = ref(getCachedBrandConfig().workerLoginTitle || APP_NAME);
 
   async function doLogin() {
     if (!phone.value || !password.value) {
@@ -110,7 +110,7 @@
 
   async function loadBrandConfig() {
     const config = await refreshBrandConfig();
-    workerLoginTitle.value = config.workerLoginTitle || config.brandName || '';
+    workerLoginTitle.value = config.workerLoginTitle || APP_NAME;
   }
 
   onShow(loadBrandConfig);

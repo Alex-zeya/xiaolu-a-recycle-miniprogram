@@ -12,14 +12,17 @@
 			"path": "pages/customer/home",
 			"style": {
 				"navigationStyle": "custom",
-				"navigationBarTitleText": "回收服务"
+				"navigationBarTitleText": "小鹿A回收"
 			}
 		},
 		{
 			"path": "pages/customer/orders",
 			"style": {
 				"navigationBarTitleText": "我的订单",
-				"enablePullDownRefresh": false
+				"enablePullDownRefresh": true,
+				"backgroundTextStyle": "dark",
+				"backgroundColor": "#d8f3ff",
+				"navigationStyle": "custom"
 			}
 		},
 		{
@@ -34,35 +37,40 @@
 			"path": "pages/customer/personal-info",
 			"style": {
 				"navigationBarTitleText": "个人信息",
-				"enablePullDownRefresh": false
+				"enablePullDownRefresh": false,
+				"navigationBarBackgroundColor": "#f3f7fb"
 			}
 		},
 		{
 			"path": "pages/customer/nickname-edit",
 			"style": {
 				"navigationBarTitleText": "修改昵称",
-				"enablePullDownRefresh": false
+				"enablePullDownRefresh": false,
+				"navigationBarBackgroundColor": "#ffffff"
 			}
 		},
 		{
 			"path": "pages/customer/avatar-edit",
 			"style": {
 				"navigationBarTitleText": "更换头像",
-				"enablePullDownRefresh": false
+				"enablePullDownRefresh": false,
+				"navigationBarBackgroundColor": "#d9efff"
 			}
 		},
 		{
 			"path": "pages/customer/help-center",
 			"style": {
 				"navigationBarTitleText": "帮助中心",
-				"enablePullDownRefresh": false
+				"enablePullDownRefresh": false,
+				"navigationBarBackgroundColor": "#e7f6fc"
 			}
 		},
 		{
 			"path": "pages/customer/settings",
 			"style": {
 				"navigationBarTitleText": "设置",
-				"enablePullDownRefresh": false
+				"enablePullDownRefresh": false,
+				"navigationBarBackgroundColor": "#f3f7fb"
 			}
 		},
 		{
@@ -76,105 +84,120 @@
 			"path": "pages/customer/service-agreement",
 			"style": {
 				"navigationBarTitleText": "服务协议",
-				"enablePullDownRefresh": false
+				"enablePullDownRefresh": false,
+				"navigationBarBackgroundColor": "#fffdf6"
 			}
 		},
 		{
 			"path": "pages/customer/privacy-policy",
 			"style": {
 				"navigationBarTitleText": "隐私政策",
-				"enablePullDownRefresh": false
+				"enablePullDownRefresh": false,
+				"navigationBarBackgroundColor": "#ffffff"
 			}
 		},
 		{
 			"path": "pages/customer/env-gold",
 			"style": {
 				"navigationBarTitleText": "环保金兑换",
-				"enablePullDownRefresh": false
+				"enablePullDownRefresh": false,
+				"navigationBarBackgroundColor": "#fff5d6"
 			}
 		},
 		{
 			"path": "pages/customer/env-gold-detail",
 			"style": {
 				"navigationBarTitleText": "环保金明细",
-				"enablePullDownRefresh": false
+				"enablePullDownRefresh": false,
+				"navigationBarBackgroundColor": "#ffffff"
 			}
 		},
 		{
 			"path": "pages/customer/env-gold-overview",
 			"style": {
 				"navigationBarTitleText": "环保金概览",
-				"enablePullDownRefresh": false
+				"enablePullDownRefresh": false,
+				"navigationBarBackgroundColor": "#e2f5ea"
 			}
 		},
 		{
 			"path": "pages/customer/door-recycle",
 			"style": {
 				"navigationBarTitleText": "预约上门回收",
-				"enablePullDownRefresh": false
+				"enablePullDownRefresh": false,
+				"navigationBarBackgroundColor": "#fff3cf"
 			}
 		},
 		{
 			"path": "pages/customer/door-appointment",
 			"style": {
 				"navigationBarTitleText": "预约取件",
-				"enablePullDownRefresh": false
+				"enablePullDownRefresh": false,
+				"navigationBarBackgroundColor": "#f3f7fb"
 			}
 		},
 		{
 			"path": "pages/customer/address-select",
 			"style": {
 				"navigationBarTitleText": "选择取件地址",
-				"enablePullDownRefresh": false
+				"enablePullDownRefresh": false,
+				"navigationBarBackgroundColor": "#ffffff"
 			}
 		},
 		{
 			"path": "pages/customer/address-manage",
 			"style": {
 				"navigationBarTitleText": "地址管理",
-				"enablePullDownRefresh": false
+				"enablePullDownRefresh": false,
+				"navigationBarBackgroundColor": "#f3f7fb"
 			}
 		},
 		{
 			"path": "pages/customer/address-form",
 			"style": {
 				"navigationBarTitleText": "添加地址",
-				"enablePullDownRefresh": false
+				"enablePullDownRefresh": false,
+				"navigationBarBackgroundColor": "#f3f7fb"
 			}
 		},
 		{
 			"path": "pages/customer/door-success",
 			"style": {
 				"navigationBarTitleText": "预约完成",
-				"enablePullDownRefresh": false
+				"enablePullDownRefresh": false,
+				"navigationBarBackgroundColor": "#def8ed"
 			}
 		},
 		{
 			"path": "pages/customer/nearby-devices",
 			"style": {
 				"navigationBarTitleText": "附近回收点",
-				"enablePullDownRefresh": false
+				"enablePullDownRefresh": false,
+				"navigationBarBackgroundColor": "#d7efff"
 			}
 		},
 		{
 			"path": "pages/customer/device-detail",
 			"style": {
 				"navigationBarTitleText": "回收点详情",
-				"enablePullDownRefresh": false
+				"enablePullDownRefresh": false,
+				"navigationBarBackgroundColor": "#d7efff"
 			}
 		},
 		{
 			"path": "pages/customer/news-list",
 			"style": {
 				"navigationBarTitleText": "动态资讯",
-				"enablePullDownRefresh": false
+				"enablePullDownRefresh": false,
+				"navigationStyle": "custom"
 			}
 		},
 		{
 			"path": "pages/customer/news-detail",
 			"style": {
 				"navigationBarTitleText": "资讯详情",
-				"enablePullDownRefresh": false
+				"enablePullDownRefresh": false,
+				"navigationBarBackgroundColor": "#fffdf6"
 			}
 		}
 	],
@@ -185,33 +208,33 @@
 		"backgroundColor": "#F8F8F8"
 	},
 	"tabBar": {
-		"color": "#858585",
-		"selectedColor": "#07c160",
-		"borderStyle": "black",
+		"color": "#647b91",
+		"selectedColor": "#1074c7",
+		"borderStyle": "white",
 		"backgroundColor": "#ffffff",
 		"list": [
 			{
 				"pagePath": "pages/customer/home",
-				"iconPath": "static/images/tabbar/home-icon.png",
-				"selectedIconPath": "static/images/tabbar/home-icon-h.png",
+				"iconPath": "static/images/eco/tab-home.png",
+				"selectedIconPath": "static/images/eco/tab-home-on.png",
 				"text": "首页"
 			},
 			{
 				"pagePath": "pages/customer/news-list",
-				"iconPath": "static/images/tabbar/list-icon.png",
-				"selectedIconPath": "static/images/tabbar/list-icon-h.png",
+				"iconPath": "static/images/eco/tab-news.png",
+				"selectedIconPath": "static/images/eco/tab-news-on.png",
 				"text": "动态"
 			},
 			{
 				"pagePath": "pages/customer/orders",
-				"iconPath": "static/images/tabbar/list-icon.png",
-				"selectedIconPath": "static/images/tabbar/list-icon-h.png",
+				"iconPath": "static/images/eco/tab-orders.png",
+				"selectedIconPath": "static/images/eco/tab-orders-on.png",
 				"text": "订单"
 			},
 			{
 				"pagePath": "pages/customer/mine",
-				"iconPath": "static/images/tabbar/mine-icon.png",
-				"selectedIconPath": "static/images/tabbar/mine-icon-h.png",
+				"iconPath": "static/images/eco/tab-mine.png",
+				"selectedIconPath": "static/images/eco/tab-mine-on.png",
 				"text": "我的"
 			}
 		]
@@ -225,7 +248,7 @@
 					"style": {
 						"navigationBarTitleText": "意见反馈",
 						"enablePullDownRefresh": false,
-						"navigationBarBackgroundColor": "#fff"
+						"navigationBarBackgroundColor": "#fffbf1"
 					}
 				},
 				{
@@ -233,7 +256,7 @@
 					"style": {
 						"navigationBarTitleText": "反馈记录",
 						"enablePullDownRefresh": false,
-						"navigationBarBackgroundColor": "#fff"
+						"navigationBarBackgroundColor": "#f4f7f5"
 					}
 				}
 			]

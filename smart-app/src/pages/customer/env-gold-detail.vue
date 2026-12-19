@@ -1,5 +1,5 @@
 <template>
-  <view class="page">
+  <view class="eco-page page">
     <view class="filter-card">
       <view class="filter-row">
         <view class="filter-pill" @click="showTypeFilter = true">{{ currentTypeLabel }} <text>⌄</text></view>
@@ -11,7 +11,8 @@
     <view v-if="flows.length" class="flow-list">
       <view v-for="item in flows" :key="item.flowId" class="flow-item" @click="toggle(item)">
         <view class="flow-main">
-          <view>
+          <view class="sign" :class="{ outgoing: item.direction !== 1 }"><image class="direction" src="/static/images/eco/arrow.png" /></view>
+          <view class="flow-name">
             <text class="flow-title">{{ item.typeName || item.remark }}</text>
             <text class="flow-time">{{ formatTime(item.createTime) }}</text>
           </view>
@@ -27,7 +28,7 @@
       </view>
       <view v-if="hasMore" class="load-more" @click="loadMore">查看更多明细</view>
     </view>
-    <view v-else class="empty">暂无环保金明细</view>
+    <view v-else class="empty"><image class="eco-empty-art" mode="aspectFit" src="/static/images/eco/coin.png" />暂无环保金明细</view>
 
     <view v-if="showTypeFilter" class="mask" @click="showTypeFilter = false">
       <view class="sheet" @click.stop>
@@ -132,31 +133,36 @@
   }
 </script>
 
-<style>
-  .page { min-height: 100vh; background: linear-gradient(180deg, #fbf4dd, #f5f1e8 45%, #eef7f2); padding: 22rpx; box-sizing: border-box; }
-  .filter-card { padding: 24rpx; border-radius: 28rpx; background: rgba(255,255,255,.95); box-shadow: 0 12rpx 30rpx rgba(94, 75, 28, .08); }
+<style scoped>
+  .page { background: #fff; padding: 0 32rpx 44rpx; box-sizing: border-box; }
+  .filter-card { padding: 24rpx 0; border-bottom: 1px solid var(--eco-line); }
   .filter-row { display: flex; gap: 16rpx; align-items: center; }
-  .filter-pill { padding: 18rpx 22rpx; border-radius: 999rpx; background: #f7f1df; color: #51452c; font-size: 25rpx; }
-  .overview-btn { margin-left: auto; padding: 16rpx 24rpx; border-radius: 999rpx; background: #17382f; color: #ffe18b; font-size: 26rpx; font-weight: 800; }
-  .income { color: #0aa46a; font-weight: 900; }
-  .expense { color: #e48800; font-weight: 900; }
-  .flow-list { margin-top: 22rpx; }
-  .flow-item { margin-bottom: 16rpx; padding: 26rpx; border-radius: 24rpx; background: #fff; box-shadow: 0 8rpx 22rpx rgba(86, 72, 34, .05); }
+  .filter-pill { padding: 18rpx 20rpx; border-radius: 999rpx; background: var(--eco-tint); color: var(--eco-body); font-size: 25rpx; }
+  .overview-btn { margin-left: auto; padding: 16rpx 24rpx; border-radius: 999rpx; background: #1c3955; color: #ffe18b; font-size: 26rpx; font-weight: 600; }
+  .income { color: var(--eco-green); font-weight: 650; }
+  .expense { color: #b86213; font-weight: 650; }
+  .sign { display: flex; align-items: center; justify-content: center; width: 80rpx; height: 80rpx; background: #e0f5eb; border-radius: 50%; margin-right: 22rpx; flex-shrink: 0; }
+  .direction { width: 44rpx; height: 44rpx; transform: rotate(135deg); }
+  .outgoing { background: #ffedce; }
+  .outgoing .direction { transform: rotate(-45deg); }
+  .flow-name { flex: 1; min-width: 0; }
+  .flow-item { padding: 30rpx 0; border-bottom: 1px solid var(--eco-line); }
   .flow-main { display: flex; justify-content: space-between; align-items: center; }
-  .flow-title { display: block; color: #29251b; font-size: 29rpx; font-weight: 800; }
-  .flow-time { display: block; margin-top: 8rpx; color: #978d79; font-size: 23rpx; }
-  .amount { font-size: 32rpx; }
-  .flow-detail { margin-top: 18rpx; padding-top: 18rpx; border-top: 2rpx dashed #eee2c7; display: grid; gap: 8rpx; color: #7b715f; font-size: 24rpx; }
-  .confirm-btn { margin-top: 8rpx; height: 64rpx; line-height: 64rpx; border-radius: 999rpx; background: #17382f; color: #ffe18b; font-size: 25rpx; font-weight: 900; }
-  .load-more { margin: 26rpx 0 12rpx; text-align: center; color: #0b8b67; font-size: 26rpx; font-weight: 800; }
-  .empty { margin-top: 120rpx; text-align: center; color: #9a927d; font-size: 28rpx; }
-  .mask { position: fixed; inset: 0; background: rgba(0,0,0,.35); display: flex; align-items: flex-end; z-index: 10; }
-  .sheet { width: 100%; padding: 30rpx; border-radius: 34rpx 34rpx 0 0; background: #fff; box-sizing: border-box; }
-  .sheet-head { display: flex; justify-content: space-between; color: #29251b; font-size: 32rpx; font-weight: 900; }
-  .close { color: #9b917c; font-size: 42rpx; }
-  .type-grid { margin-top: 28rpx; display: grid; grid-template-columns: repeat(2, 1fr); gap: 18rpx; }
-  .month-actions { margin-top: 28rpx; display: grid; gap: 18rpx; }
-  .type-btn { padding: 22rpx 0; border-radius: 18rpx; background: #f5f1e7; color: #6b604a; text-align: center; font-size: 27rpx; }
-  .pick-month { color: #17382f; font-weight: 800; }
-  .type-btn.active { background: #f2ae1c; color: #fff; font-weight: 900; }
+  .flow-title { display: block; color: var(--eco-ink); font-size: 29rpx; font-weight: 600; }
+  .flow-time { display: block; margin-top: 8rpx; color: var(--eco-muted); font-size: 24rpx; }
+  .amount { font-size: 36rpx; max-width: 44%; margin-left: 12rpx; }
+  .flow-detail { margin-top: 18rpx; padding-top: 18rpx; border-top: 2rpx dashed var(--eco-line); display: flex; flex-direction: column; gap: 8rpx; color: var(--eco-body); font-size: 24rpx; }
+  .confirm-btn { margin-top: 8rpx; height: 64rpx; line-height: 64rpx; border-radius: 999rpx; background: #1c3955; color: #ffe18b; font-size: 25rpx; font-weight: 650; }
+  .load-more { margin: 26rpx 0 12rpx; text-align: center; color: var(--eco-accent); font-size: 26rpx; font-weight: 600; }
+  .empty { margin-top: 120rpx; text-align: center; color: var(--eco-muted); font-size: 28rpx; }
+  .mask { position: fixed; top: 0; left: 0; bottom: 0; right: 0; background: rgba(0,0,0,.35); display: flex; align-items: flex-end; z-index: 10; }
+  .sheet { width: 100%; padding: 30rpx 30rpx calc(30rpx + env(safe-area-inset-bottom)); border-radius: 34rpx 34rpx 0 0; background: #fff; box-sizing: border-box; }
+  .sheet-head { display: flex; justify-content: space-between; color: var(--eco-ink); font-size: 32rpx; font-weight: 650; }
+  .close { color: var(--eco-muted); font-size: 42rpx; }
+  .type-grid { margin-top: 28rpx; display: flex; flex-wrap: wrap; gap: 18rpx; }
+  .month-actions { margin-top: 28rpx; display: flex; flex-direction: column; gap: 18rpx; }
+  .type-grid .type-btn { width: calc(50% - 10rpx); }
+  .type-btn { padding: 22rpx 0; border-radius: 18rpx; background: var(--eco-canvas); color: var(--eco-body); text-align: center; font-size: 27rpx; }
+  .pick-month { color: #1c3955; font-weight: 600; }
+  .type-btn.active { background: var(--eco-accent); color: #fff; font-weight: 650; }
 </style>

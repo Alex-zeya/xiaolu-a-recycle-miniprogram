@@ -1,15 +1,17 @@
 <template>
-  <view class="page">
+  <view class="eco-page page">
     <view class="preview">
       <image v-if="avatarUrl" class="avatar" :src="avatarUrl" mode="aspectFill" />
-      <text v-else class="avatar avatar-placeholder">我</text>
+      <view v-else class="avatar"><eco-mascot portrait /></view>
       <text class="tip">支持相册选择或拍照上传头像</text>
     </view>
-    <button class="choose-btn" @click="chooseAvatar">选择图片</button>
+    <button class="choose-btn eco-primary" @click="chooseAvatar">选择图片</button>
   </view>
 </template>
 
 <script setup>
+  /* global uni */
+  import EcoMascot from '@/components/eco-mascot/index.vue';
   import { ref } from 'vue';
   import { onShow } from '@dcloudio/uni-app';
   import { customerApi } from '@/api/business/xhg/customer-api';
@@ -43,11 +45,10 @@
   onShow(loadProfile);
 </script>
 
-<style>
-  .page { min-height: 100vh; background: #f6f6f6; padding: 48rpx 32rpx; }
+<style scoped>
+  .page { background: linear-gradient(#d9efff,#fff 820rpx); padding: 48rpx 32rpx; }
   .preview { display: flex; flex-direction: column; align-items: center; margin-top: 80rpx; }
-  .avatar { width: 220rpx; height: 220rpx; border-radius: 50%; background: #fff; box-shadow: 0 16rpx 36rpx rgba(0,0,0,.08); }
-  .avatar-placeholder { display: flex; align-items: center; justify-content: center; background: #f2ae1c; color: #fff; font-size: 74rpx; font-weight: 900; }
-  .tip { margin-top: 28rpx; color: #888; font-size: 26rpx; }
-  .choose-btn { margin-top: 80rpx; background: #07c160; color: #fff; border-radius: 44rpx; }
+  .avatar { position: relative; overflow: hidden; width: 394rpx; height: 394rpx; border: 12rpx solid #fff; box-shadow: 0 0 0 2rpx #d3e8f5, 0 24rpx 60rpx rgba(14,89,158,.12); border-radius: 50%; background: #fff; }
+  .tip { margin-top: 54rpx; color: var(--eco-muted); font-size: 26rpx; }
+  .choose-btn { margin: 76rpx 76rpx 0; background: var(--eco-accent); color: #fff; border-radius: 44rpx; }
 </style>

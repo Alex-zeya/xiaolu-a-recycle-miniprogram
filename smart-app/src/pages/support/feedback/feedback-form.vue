@@ -1,18 +1,18 @@
 <template>
-  <view class="container">
-    <view class="record-entry" @click="goRecord">我的反馈记录</view>
-    <view class="smart-form">
-      <uni-forms ref="formRef" :label-width="100" :modelValue="form" label-position="left" :rules="rules">
+  <view class="eco-page container">
+    <view class="record-entry" @click="goRecord"><image src="/static/images/eco/mail.png" class="mail" mode="aspectFit" />我的反馈记录<view class="eco-chevron"></view></view>
+    <view class="response-form">
+      <uni-forms ref="formRef" :label-width="100" :modelValue="form" label-position="top" :rules="rules">
         <view class="smart-form-group">
           <view class="smart-form-group-title"> 反馈内容 </view>
           <view class="smart-form-group-content">
-            <uni-forms-item class="smart-form-item" label="意见反馈：" name="feedbackContent" required>
-              <uni-easyinput type="textarea" trim="all" v-model="form.feedbackContent" placeholder="请输入 宝贵的意见和建议" />
+            <uni-forms-item label="意见反馈：" name="feedbackContent" required>
+              <uni-easyinput type="textarea" trim="all" v-model="form.feedbackContent" placeholder="请输入意见或建议" />
             </uni-forms-item>
-            <uni-forms-item class="smart-form-item" label="相关图片：" name="unifiedSocialCreditCode">
+            <uni-forms-item label="相关图片：" name="unifiedSocialCreditCode">
               <uni-file-picker
                 limit="9"
-                title="最多选择9个图片"
+                title="最多选择 9 张图片"
                 @delete="onDeleteFile"
                 v-model="feedbackFile"
                 @select="onSelectFile"
@@ -22,9 +22,9 @@
         </view>
       </uni-forms>
 
-      <view class="smart-form-submit smart-margin-top20 bottom-button">
-        <button class="smart-form-submit-btn smart-margin-right20" type="default" @click="cancel">取消</button>
-        <button class="smart-form-submit-btn" type="primary" @click="submit">保存</button>
+      <view class="bottom-button">
+        <button class="smart-form-submit-btn" type="default" @click="cancel">取消</button>
+        <button class="smart-form-submit-btn" type="primary" @click="submit">提交反馈</button>
       </view>
     </view>
   </view>
@@ -129,23 +129,16 @@
   }
 </script>
 
-<style lang="scss" scoped>
-  .query-form-pop {
-    height: 800rpx;
-    overflow-y: scroll;
-  }
-
-  .bottom-button {
-    position: fixed;
-    bottom: 0;
-  }
-  .record-entry {
-    margin: 20rpx 20rpx 0;
-    padding: 24rpx;
-    text-align: center;
-    border-radius: 16rpx;
-    color: #8a5a00;
-    background: #fff1bf;
-    font-weight: 600;
-  }
+<style scoped>
+  .container { background: #fffbf1; padding: 0 30rpx calc(180rpx + env(safe-area-inset-bottom)); }
+  .record-entry { display: flex; align-items: center; gap: 24rpx; padding: 16rpx 32rpx; border-radius: 32rpx; background: #ffecba; font-size: 32rpx; font-weight: 650; color: #51411c; }
+  .eco-chevron { margin-left: auto; }
+  .mail { width: 148rpx; height: 140rpx; }
+  .container .response-form { padding: 0; }
+  .response-form .smart-form-group { margin: 24rpx 0; padding: 12rpx 0 30rpx; background: #fff; border-radius: 30rpx; }
+  .response-form .smart-form-group-title { box-sizing: border-box; color: var(--eco-ink); font-size: 36rpx; padding: 20rpx 30rpx; line-height: 1.4; height: auto; font-weight: 700; text-indent: 0; }
+  .response-form .smart-form-group-content { padding: 0 30rpx; }
+  .response-form .bottom-button { position: fixed; display: flex; left: 0; right: 0; bottom: 0; height: auto; padding: 22rpx 30rpx calc(32rpx + env(safe-area-inset-bottom)); box-sizing: border-box; background: #fffbf1; z-index: 2; gap: 20rpx; }
+  .bottom-button .smart-form-submit-btn { margin: 0; height: 94rpx; line-height: 94rpx; flex: 1; color: #31584b; background: #e6f1eb; border-radius: 48rpx; font-size: 30rpx; font-weight: 600; }
+  .bottom-button .smart-form-submit-btn[type="primary"] { background: var(--eco-accent); color: #fff; flex: 1.8; }
 </style>

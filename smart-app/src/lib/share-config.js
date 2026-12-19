@@ -1,8 +1,6 @@
 import { customerApi } from '@/api/business/xhg/customer-api';
-import { getCachedBrandConfig, refreshBrandConfig } from './brand-config';
 
 const BANNER_STORAGE_KEY = 'xhg_share_banner_images';
-const FALLBACK_TITLE = '回收服务';
 
 export const SHARE_PAGE_PATH = 'pages/customer/home';
 
@@ -45,14 +43,6 @@ export async function pickShareImageUrl() {
     return '';
   }
   return list[Math.floor(Math.random() * list.length)];
-}
-
-export async function getShareTitle() {
-  let config = getCachedBrandConfig();
-  if (!config.brandName) {
-    config = await refreshBrandConfig();
-  }
-  return config.brandName || config.customerHomeTitle || FALLBACK_TITLE;
 }
 
 export function isShareHomePage() {

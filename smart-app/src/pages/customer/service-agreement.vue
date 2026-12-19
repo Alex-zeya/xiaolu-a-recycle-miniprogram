@@ -1,5 +1,5 @@
 <template>
-  <view class="doc-page">
+  <view class="eco-page doc-page">
     <view class="doc-title">{{ productName }}用户服务协议</view>
     <view class="doc-date">更新日期：2026年9月13日</view>
     <view class="doc-content">
@@ -20,7 +20,7 @@
         <text class="doc-heading">一、账户注册与使用</text>
         <text class="doc-text">第一条   定义
 
-1.1“{{productName}}科技”：是指{{productName}}环保科技有限公司（以下称“{{productName}}”），是 “{{productName}}平台”和“{{productName}}智能再生资源分类回收机”的所有者和运营方。{{productName}}科技依据本服务协议的约定为{{productName}}平台与线下智能终端“{{productName}}智能再生资源分类回收机”的用户提供服务。
+1.1“{{productName}}科技”：是指{{companyName}}（以下称“{{productName}}”），是 “{{productName}}平台”和“{{productName}}智能再生资源分类回收机”的所有者和运营方。{{productName}}科技依据本服务协议的约定为{{productName}}平台与线下智能终端“{{productName}}智能再生资源分类回收机”的用户提供服务。
 
 1.2“{{productName}}平台”：是指{{productName}}科技旗下运营的{{productName}}平台网站、客户端及其他应用程序。
 
@@ -237,13 +237,13 @@
 若本协议的部分条款被认定为无效或者无法实施时，本协议中的其他条款仍然有效。</text>
         <text class="doc-text">第五十三条
 
-本服务协议一经公布即生效，{{productName}}科技有权随时对本协议条款内容进行修改、修改后的结果将公布于{{productName}}官方平台上，用户如继续使用，则视为其对修改后的内容无任何异议并同意遵守；如用户对于修改内容有任何异议，可以向{{productName}}环保科技有限公司提出书面异议，并有权注销账户；如用户继续使用，则视为同意修改后的条款内容，并受本条款及修改后条款的限制。同时，{{productName}}科技保留对本协议在任何时候不经任何通知情况下的修改、暂停、限制、取消或者终止“{{productName}}”服务的权利。</text>
+本服务协议一经公布即生效，{{productName}}科技有权随时对本协议条款内容进行修改、修改后的结果将公布于{{productName}}官方平台上，用户如继续使用，则视为其对修改后的内容无任何异议并同意遵守；如用户对于修改内容有任何异议，可以向{{companyName}}提出书面异议，并有权注销账户；如用户继续使用，则视为同意修改后的条款内容，并受本条款及修改后条款的限制。同时，{{productName}}科技保留对本协议在任何时候不经任何通知情况下的修改、暂停、限制、取消或者终止“{{productName}}”服务的权利。</text>
         <text class="doc-text">第五十四条
 
 {{productName}}科技郑重提醒用户注意本《{{productName}}用户服务协议》中免除{{productName}}科技责任和加重用户义务的条款，请用户仔细阅读，自主考虑风险。</text>
         <text class="doc-text">第五十五条
 
-以上条款的最终解释权归{{productName}}环保科技有限公司所有。</text>
+以上条款的最终解释权归{{companyName}}所有。</text>
         <text class="doc-text">第五十六条
 
 因本协议所引起的用户与{{productName}}科技的任何纠纷或争议，首先应友好协商解决，协商不成的，用户在此完全同意将纠纷或争议均应提交北海国际仲裁院，并适用该院仲裁规则的简易程序进行书面审理，仲裁地点在东莞。仲裁裁决为终局裁决，对双方均具有约束力。</text>
@@ -253,11 +253,10 @@
 <script setup>
   import { computed, ref } from 'vue';
   import { onShow } from '@dcloudio/uni-app';
-  import { getCachedBrandConfig, refreshBrandConfig } from '@/lib/brand-config';
+  import { APP_NAME as productName, getOperatorName, getCachedBrandConfig, refreshBrandConfig } from '@/lib/brand-config';
 
   const brand = ref(getCachedBrandConfig());
-  const companyName = computed(() => brand.value.brandName || '本服务运营方');
-  const productName = computed(() => brand.value.customerHomeTitle || brand.value.brandName || '回收服务');
+  const companyName = computed(() => getOperatorName(brand.value));
 
   async function loadBrandConfig() {
     brand.value = await refreshBrandConfig();
@@ -266,13 +265,13 @@
   onShow(loadBrandConfig);
 </script>
 
-<style>
-  .doc-page { min-height: 100vh; padding: 40rpx 34rpx 70rpx; box-sizing: border-box; background: #f6faf7; }
-  .doc-title { color: #173d2b; font-size: 38rpx; font-weight: 900; line-height: 54rpx; }
-  .doc-date { margin-top: 12rpx; color: #8c9b93; font-size: 24rpx; }
-  .doc-content { margin-top: 30rpx; padding: 34rpx 30rpx; border-radius: 24rpx; background: #fff; box-shadow: 0 16rpx 46rpx rgba(32, 78, 52, .08); }
-  .doc-heading { display: block; margin-top: 30rpx; color: #193e2d; font-size: 30rpx; font-weight: 800; line-height: 46rpx; }
+<style scoped>
+  .doc-page { padding: 46rpx 42rpx calc(82rpx + env(safe-area-inset-bottom)); background: #fffdf6; text-align: center; }
+  .doc-title { color: var(--eco-ink); font-size: 42rpx; font-weight: 700; line-height: 54rpx; }
+  .doc-date { margin-top: 12rpx; color: var(--eco-muted); font-size: 24rpx; }
+  .doc-content { margin-top: 36rpx; padding-top: 14rpx; border-top: 6rpx double #9b9c85; text-align: left; }
+  .doc-heading { display: block; margin-top: 48rpx; color: #152f27; font-family: "Songti SC", serif; font-size: 34rpx; font-weight: 600; line-height: 46rpx; }
   .doc-heading:first-child { margin-top: 0; }
-  .doc-text { display: block; margin-top: 16rpx; color: #4f6258; font-size: 28rpx; line-height: 48rpx; text-align: justify; }
-  .doc-bold { font-weight: 800; }
+  .doc-text { display: block; margin-top: 16rpx; color: var(--eco-body); font-size: 28rpx; line-height: 1.85; text-align: justify; }
+  .doc-bold { font-weight: 600; }
 </style>

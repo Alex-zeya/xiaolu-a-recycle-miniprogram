@@ -1,13 +1,13 @@
 <template>
-  <view class="page">
+  <view class="eco-page page">
     <view class="service-grid">
       <view class="service-card" @click="callService">
-        <view class="service-icon">☎</view>
+        <image class="service-icon" src="/static/images/eco/hotline.png" mode="aspectFit" />
         <text class="service-title">电话客服</text>
         <text class="service-time">{{ serviceTime }}</text>
       </view>
       <view class="service-card" @click="onlineService">
-        <view class="service-icon">💬</view>
+        <image class="service-icon" src="/static/images/eco/snow-support.png" mode="aspectFit" />
         <text class="service-title">在线客服</text>
         <text class="service-time">{{ serviceTime }}</text>
       </view>
@@ -15,12 +15,13 @@
 
     <view class="faq-panel">
       <view class="faq-title">常见问题</view>
+      <text v-if="!faqGroups.length" class="eco-empty">暂无常见问题</text>
       <view v-for="group in faqGroups" :key="group.category" class="faq-group">
         <view class="group-title">{{ group.category }}</view>
         <view v-for="item in group.items" :key="item.helpDocId || item.question" class="faq-item" @click="toggle(item)">
           <view class="question-row">
             <text>{{ item.question }}</text>
-            <text class="arrow" :class="{ open: opened[item.question] }">></text>
+            <view class="arrow eco-chevron" :class="{ open: opened[item.question] }" />
           </view>
           <view v-if="opened[item.question]" class="answer">{{ item.answer }}</view>
         </view>
@@ -30,6 +31,7 @@
 </template>
 
 <script setup>
+  /* global uni */
   import { ref } from 'vue';
   import { onShow } from '@dcloudio/uni-app';
   import { customerApi } from '@/api/business/xhg/customer-api';
@@ -75,20 +77,20 @@
   onShow(load);
 </script>
 
-<style>
-  .page { min-height: 100vh; background: #f6f3ea; padding: 24rpx; box-sizing: border-box; }
-  .service-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20rpx; }
-  .service-card { padding: 30rpx 20rpx; border-radius: 24rpx; background: linear-gradient(135deg, #fff7d2, #fff); box-shadow: 0 10rpx 28rpx rgba(112, 86, 22, .08); text-align: center; }
-  .service-icon { width: 78rpx; height: 78rpx; line-height: 78rpx; margin: 0 auto 16rpx; border-radius: 50%; background: #f2ae1c; color: #fff; font-size: 38rpx; }
-  .service-title { display: block; color: #2c281f; font-size: 30rpx; font-weight: 800; }
-  .service-time { display: block; margin-top: 12rpx; color: #8f8065; font-size: 22rpx; line-height: 1.4; }
-  .faq-panel { margin-top: 26rpx; padding: 28rpx; border-radius: 24rpx; background: #fff; box-shadow: 0 10rpx 28rpx rgba(112, 86, 22, .06); }
-  .faq-title { color: #2c281f; font-size: 34rpx; font-weight: 800; margin-bottom: 18rpx; }
-  .group-title { padding: 22rpx 0 10rpx; color: #9b6a00; font-size: 26rpx; font-weight: 800; }
-  .faq-item { border-bottom: 2rpx solid #f2ead8; }
-  .faq-item:last-child { border-bottom: none; }
-  .question-row { min-height: 88rpx; display: flex; justify-content: space-between; align-items: center; color: #343027; font-size: 28rpx; }
-  .arrow { color: #c7b47d; transform: rotate(0deg); transition: transform .2s; }
-  .arrow.open { transform: rotate(90deg); }
-  .answer { padding: 0 0 24rpx; color: #746b59; line-height: 1.7; font-size: 25rpx; }
+<style scoped>
+  .page { padding: 22rpx 30rpx 60rpx; background: linear-gradient(#e7f6fc,#fff 360rpx); }
+  .service-grid { display: flex; gap: 20rpx; }
+  .service-card { flex: 1; min-width: 0; background: linear-gradient(140deg,#dcfbef,#bff0e0); padding: 20rpx 12rpx 32rpx; border-radius: 30rpx; text-align: center; }
+  .service-card:last-child { background: linear-gradient(145deg,#deefff,#bfdfff); }
+  .service-icon { display: block; margin: 0 auto 12rpx; width: 172rpx; height: 152rpx; }
+  .service-title { display: block; font-size: 32rpx; font-weight: 650; }
+  .service-time { display: block; margin-top: 6rpx; color: #395975; font-size: 24rpx; }
+  .faq-panel { margin: 54rpx 4rpx 0; }
+  .faq-title { font-size: 40rpx; font-weight: 700; }
+  .group-title { margin: 40rpx 0 10rpx; padding-left: 16rpx; border-left: 8rpx solid #ffa752; line-height: 1.12; color: var(--eco-accent); font-size: 28rpx; font-weight: 650; }
+  .faq-item { border-bottom: 1px solid var(--eco-line); }
+  .question-row { min-height: 104rpx; display: flex; justify-content: space-between; align-items: center; font-size: 29rpx; }
+  .arrow { color: #66877c; transform: rotate(135deg); margin: 0 12rpx 8rpx 24rpx; transition: transform .2s; }
+  .arrow.open { transform: rotate(-45deg); }
+  .answer { padding: 4rpx 10rpx 28rpx 0; color: var(--eco-body); line-height: 1.75; font-size: 27rpx; }
 </style>

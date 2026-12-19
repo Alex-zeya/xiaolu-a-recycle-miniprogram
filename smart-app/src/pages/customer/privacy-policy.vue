@@ -1,5 +1,5 @@
 <template>
-  <view class="doc-page">
+  <view class="eco-page doc-page">
     <view class="doc-title">{{ productName }}隐私政策</view>
     <view class="doc-date">更新日期：2026年8月14日</view>
     <view class="doc-content">
@@ -32,11 +32,10 @@
 <script setup>
   import { computed, ref } from 'vue';
   import { onShow } from '@dcloudio/uni-app';
-  import { getCachedBrandConfig, refreshBrandConfig } from '@/lib/brand-config';
+  import { APP_NAME as productName, getOperatorName, getCachedBrandConfig, refreshBrandConfig } from '@/lib/brand-config';
 
   const brand = ref(getCachedBrandConfig());
-  const companyName = computed(() => brand.value.brandName || '本服务运营方');
-  const productName = computed(() => brand.value.customerHomeTitle || brand.value.brandName || '回收服务');
+  const companyName = computed(() => getOperatorName(brand.value));
 
   async function loadBrandConfig() {
     brand.value = await refreshBrandConfig();
@@ -45,12 +44,12 @@
   onShow(loadBrandConfig);
 </script>
 
-<style>
-  .doc-page { min-height: 100vh; padding: 40rpx 34rpx 70rpx; box-sizing: border-box; background: #f6faf7; }
-  .doc-title { color: #173d2b; font-size: 38rpx; font-weight: 900; line-height: 54rpx; }
-  .doc-date { margin-top: 12rpx; color: #8c9b93; font-size: 24rpx; }
-  .doc-content { margin-top: 30rpx; padding: 34rpx 30rpx; border-radius: 24rpx; background: #fff; box-shadow: 0 16rpx 46rpx rgba(32, 78, 52, .08); }
-  .doc-heading { display: block; margin-top: 30rpx; color: #193e2d; font-size: 30rpx; font-weight: 800; line-height: 46rpx; }
+<style scoped>
+  .doc-page { padding: 46rpx 42rpx calc(82rpx + env(safe-area-inset-bottom)); background: #fff; }
+  .doc-title { color: var(--eco-ink); font-size: 42rpx; font-weight: 700; line-height: 54rpx; }
+  .doc-date { margin-top: 12rpx; color: var(--eco-muted); font-size: 24rpx; }
+  .doc-content { margin-top: 36rpx; padding-top: 14rpx; border-top: 2rpx solid var(--eco-line); text-align: left; }
+  .doc-heading { display: block; margin-top: 48rpx; color: #007453; border-left: 8rpx solid #6bc9a5; padding-left: 16rpx; font-size: 34rpx; font-weight: 600; line-height: 46rpx; }
   .doc-heading:first-child { margin-top: 0; }
-  .doc-text { display: block; margin-top: 16rpx; color: #4f6258; font-size: 28rpx; line-height: 48rpx; text-align: justify; }
+  .doc-text { display: block; margin-top: 16rpx; color: var(--eco-body); font-size: 28rpx; line-height: 1.85; text-align: justify; }
 </style>

@@ -1,8 +1,11 @@
 <template>
-  <view class="page">
+  <view class="eco-page page">
     <view class="form-card">
+      <view class="eco-dashes"></view>
       <view class="field"><text class="label required">联系人</text><input v-model="form.contactName" placeholder="请填写取件人姓名" /></view>
       <view class="field"><text class="label required">手机号码</text><input v-model="form.contactPhone" type="number" maxlength="11" placeholder="请填写11位手机号" /></view>
+    </view>
+    <view class="form-card">
       <picker mode="region" :value="region" @change="onRegionChange">
         <view class="field"><text class="label required">城区</text><view class="picker-value"><text :class="{ placeholder: !regionText }">{{ regionText || '请选择省/市/区' }}</text><text class="arrow">></text></view></view>
       </picker>
@@ -12,7 +15,7 @@
       </view>
     </view>
     <view class="bottom-safe">
-      <button class="save-btn" :disabled="!canSave" @click="save">保存地址</button>
+      <button class="eco-primary save-btn" :disabled="!canSave" @click="save">保存地址</button>
     </view>
   </view>
 </template>
@@ -82,19 +85,18 @@
   }
 </script>
 
-<style>
-  .page { min-height: 100vh; background: #f6f3ea; padding: 24rpx 24rpx 150rpx; box-sizing: border-box; }
-  .form-card { background: #fff; border-radius: 24rpx; overflow: hidden; }
-  .field { min-height: 104rpx; display: flex; align-items: center; justify-content: space-between; padding: 0 28rpx; border-bottom: 2rpx solid #f3f0e8; }
-  .label { color: #2c281f; font-size: 29rpx; font-weight: 700; }
+<style scoped>
+  .page { background: var(--eco-canvas); padding: 20rpx var(--eco-gutter) calc(174rpx + env(safe-area-inset-bottom)); box-sizing: border-box; }
+  .form-card { margin-bottom: 24rpx; background: #fff; border-radius: 24rpx; overflow: hidden; }
+  .field { min-height: 116rpx; gap: 22rpx; display: flex; align-items: center; justify-content: space-between; padding: 0 28rpx; border-bottom: 2rpx solid var(--eco-line); }
+  .label { flex-shrink: 0; color: var(--eco-ink); font-size: 29rpx; font-weight: 700; }
   .required::before { content: '*'; color: #e64340; margin-right: 6rpx; }
-  input { flex: 1; text-align: right; font-size: 28rpx; color: #333; }
-  .picker-value { display: flex; align-items: center; gap: 12rpx; color: #333; font-size: 28rpx; }
-  .placeholder { color: #aaa; }
+  input { flex: 1; text-align: right; font-size: 28rpx; color: var(--eco-ink); }
+  .picker-value { text-align: right; min-width: 0; display: flex; align-items: center; gap: 12rpx; color: var(--eco-ink); font-size: 28rpx; }
+  .placeholder { color: var(--eco-muted); }
   .arrow { color: #bbb; font-size: 30rpx; }
   .textarea-field { padding: 28rpx; }
-  textarea { width: 100%; height: 180rpx; margin-top: 20rpx; padding: 20rpx; box-sizing: border-box; background: #f8f6ef; border-radius: 16rpx; font-size: 28rpx; }
-  .bottom-safe { position: fixed; left: 0; right: 0; bottom: 0; padding: 20rpx 28rpx calc(32rpx + env(safe-area-inset-bottom)); background: rgba(246, 243, 234, .96); }
-  .save-btn { background: #f2ae1c; color: #fff; border-radius: 44rpx; }
-  .save-btn[disabled] { opacity: .48; }
+  textarea { width: 100%; height: 180rpx; margin-top: 20rpx; padding: 20rpx; box-sizing: border-box; background: var(--eco-canvas); border-radius: 16rpx; font-size: 28rpx; }
+  .bottom-safe { position: fixed; left: 0; right: 0; bottom: 0; padding: 20rpx 28rpx calc(32rpx + env(safe-area-inset-bottom)); background: rgba(244, 247, 246, .96); }
+  .save-btn { background: var(--eco-accent); color: #fff; border-radius: 44rpx; }
 </style>

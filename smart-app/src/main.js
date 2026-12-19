@@ -1,7 +1,8 @@
 import { createSSRApp } from 'vue';
 import App from './App.vue';
 import { store } from './store/index';
-import { getShareTitle, pickShareImageUrl, isShareHomePage, SHARE_PAGE_PATH } from './lib/share-config';
+import { APP_NAME } from './lib/brand-config';
+import { pickShareImageUrl, isShareHomePage, SHARE_PAGE_PATH } from './lib/share-config';
 
 /*每个页面公共css */
 import './theme/index.scss';
@@ -19,7 +20,7 @@ export function createApp() {
   app.mixin({
     onShareAppMessage: async () => {
       const share = {
-        title: await getShareTitle(),
+        title: APP_NAME,
         path: SHARE_PAGE_PATH,
       };
       const imageUrl = await pickShareImageUrl();
@@ -33,7 +34,7 @@ export function createApp() {
         return false;
       }
       const share = {
-        title: await getShareTitle(),
+        title: APP_NAME,
       };
       const imageUrl = await pickShareImageUrl();
       if (imageUrl) {

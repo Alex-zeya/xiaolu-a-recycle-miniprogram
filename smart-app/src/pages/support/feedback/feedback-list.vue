@@ -1,8 +1,8 @@
 <template>
-  <view class="page">
+  <view class="eco-page page">
     <view v-if="records.length" class="list">
       <view v-for="item in records" :key="item.feedbackId" class="card">
-        <view class="head">
+        <view class="head"><view class="dot" :class="{ answered: item.status === 1 }"></view>
           <text class="time">{{ item.createTime }}</text>
           <text class="status" :class="{ replied: item.status === 1 }">{{ item.statusName }}</text>
         </view>
@@ -25,7 +25,7 @@
         </view>
       </view>
     </view>
-    <view v-else class="empty">暂无反馈记录</view>
+    <view v-else class="empty"><image class="eco-empty-art" src="/static/images/eco/mail.png" mode="aspectFit" />暂无反馈记录</view>
     <button class="add-btn" @click="goAdd">提交新反馈</button>
   </view>
 </template>
@@ -74,22 +74,24 @@
   onShow(load);
 </script>
 
-<style>
-  .page { min-height: 100vh; background: #f6f3ea; padding: 24rpx 24rpx 140rpx; box-sizing: border-box; }
-  .list { display: flex; flex-direction: column; gap: 20rpx; }
-  .card { background: #fff; border-radius: 22rpx; padding: 26rpx; box-shadow: 0 10rpx 28rpx rgba(112, 86, 22, .07); }
+<style scoped>
+  .page { background: var(--eco-canvas); padding: 20rpx var(--eco-gutter) calc(160rpx + env(safe-area-inset-bottom)); box-sizing: border-box; }
+  .list { margin-left: 12rpx; border-left: 3rpx solid #c8e0d8; padding-left: 36rpx; }
+  .dot { position: absolute; top: 38rpx; left: -52rpx; width: 18rpx; height: 18rpx; border-radius: 50%; border: 6rpx solid var(--eco-canvas); background: #eda737; }
+  .answered { background: var(--eco-accent); }
+  .card { position: relative; margin-bottom: 28rpx; background: #fff; border-radius: 6rpx 28rpx 28rpx; padding: 26rpx; }
   .head { display: flex; justify-content: space-between; align-items: center; }
-  .time { color: #9a8f78; font-size: 23rpx; }
-  .status { padding: 6rpx 16rpx; border-radius: 999rpx; background: #fff1bf; color: #9b6a00; font-size: 22rpx; }
-  .status.replied { background: #e8f7e9; color: #288248; }
-  .content { display: block; margin-top: 18rpx; color: #2c281f; font-size: 29rpx; line-height: 1.55; }
+  .time { color: var(--eco-muted); font-size: 24rpx; }
+  .status { padding: 6rpx 16rpx; border-radius: 999rpx; background: #fff2cf; color: #8a5916; font-size: 24rpx; }
+  .status.replied { background: var(--eco-tint); color: var(--eco-accent); }
+  .content { display: block; margin-top: 18rpx; color: var(--eco-ink); font-size: 29rpx; line-height: 1.55; }
   .attachments { display: flex; flex-wrap: wrap; gap: 12rpx; margin-top: 14rpx; }
-  .attachment-text { color: #8f8065; font-size: 23rpx; word-break: break-all; }
-  .attach-img { width: 144rpx; height: 144rpx; border-radius: 12rpx; background: #f8f4ed; }
-  .reply { margin-top: 20rpx; padding: 20rpx; border-radius: 16rpx; background: #f8f5eb; }
-  .reply-label { display: block; color: #8a5a00; font-weight: 700; font-size: 25rpx; }
-  .reply-text { display: block; margin-top: 10rpx; color: #333; font-size: 26rpx; line-height: 1.5; }
-  .reply-time { display: block; margin-top: 10rpx; color: #aaa; font-size: 22rpx; }
-  .empty { text-align: center; color: #a59a83; margin-top: 220rpx; }
-  .add-btn { position: fixed; left: 28rpx; right: 28rpx; bottom: calc(30rpx + env(safe-area-inset-bottom)); background: #f2ae1c; color: #fff; border-radius: 44rpx; }
+  .attachment-text { color: var(--eco-muted); font-size: 24rpx; word-break: break-all; }
+  .attach-img { width: 144rpx; height: 144rpx; border-radius: 12rpx; background: var(--eco-canvas); }
+  .reply { margin-top: 20rpx; padding: 20rpx; border-radius: 20rpx 6rpx 20rpx 20rpx; background: #e6f8f0; }
+  .reply-label { display: block; color: var(--eco-accent); font-weight: 700; font-size: 25rpx; }
+  .reply-text { display: block; margin-top: 10rpx; color: var(--eco-ink); font-size: 26rpx; line-height: 1.5; }
+  .reply-time { display: block; margin-top: 10rpx; color: var(--eco-muted); font-size: 24rpx; }
+  .empty { text-align: center; color: var(--eco-muted); margin-top: 220rpx; }
+  .add-btn { position: fixed; left: 28rpx; right: 28rpx; bottom: calc(30rpx + env(safe-area-inset-bottom)); background: var(--eco-accent); color: #fff; border-radius: 44rpx; }
 </style>

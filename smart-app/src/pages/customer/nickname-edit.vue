@@ -1,10 +1,11 @@
 <template>
-  <view class="page">
+  <view class="eco-page page">
     <view class="form-card">
+      <image class="edit" src="/static/images/eco/edit.png" />
       <input v-model="nickName" maxlength="16" placeholder="请输入昵称" focus />
       <text class="count">{{ nickName.length }}/16</text>
     </view>
-    <button class="save-btn" :disabled="!canSave" @click="save">保存</button>
+    <button class="save-btn eco-primary" :disabled="!canSave" @click="save">保存</button>
   </view>
 </template>
 
@@ -31,11 +32,11 @@
   }
 </script>
 
-<style>
-  .page { min-height: 100vh; background: #f6f6f6; padding: 28rpx; }
-  .form-card { background: #fff; border-radius: 18rpx; padding: 24rpx 26rpx; display: flex; align-items: center; }
-  input { flex: 1; height: 76rpx; font-size: 30rpx; color: #222; }
-  .count { color: #aaa; font-size: 24rpx; }
-  .save-btn { margin-top: 40rpx; background: #07c160; color: #fff; border-radius: 44rpx; }
-  .save-btn[disabled] { opacity: .45; }
+<style scoped>
+  .page { background: white; padding: 54rpx 38rpx; }
+  .form-card { display: flex; align-items: center; gap: 22rpx; padding: 26rpx 0; border-bottom: 4rpx solid var(--eco-accent); }
+  .edit { width: 48rpx; height: 48rpx; }
+  input { flex: 1; min-width: 0; height: 82rpx; font-size: 38rpx; font-weight: 600; }
+  .count { color: var(--eco-muted); font-size: 26rpx; }
+  .save-btn { margin-top: 60rpx; }
 </style>

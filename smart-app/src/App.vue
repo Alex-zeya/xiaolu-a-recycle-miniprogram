@@ -36,6 +36,7 @@
 </script>
 
 <style lang="scss">
+  @import "@/theme/customer.scss";
   @import '@/uni_modules/uni-scss/index.scss';
   /* 设置基准字体大小为16px */
   body {

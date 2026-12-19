@@ -62,7 +62,7 @@
   .empty-card { padding: 46rpx 30rpx; border-radius: 26rpx; background: rgba(255,255,255,.92); text-align: center; }
   .empty-title { display: block; color: #222; font-size: 32rpx; font-weight: 900; }
   .empty-desc { display: block; margin-top: 14rpx; color: #8b806b; font-size: 25rpx; }
-  .bank-card { margin-bottom: 24rpx; padding: 32rpx; border-radius: 28rpx; background: radial-gradient(circle at 88% 16%, rgba(255,214,105,.6), rgba(255,214,105,0) 34%), linear-gradient(135deg, #17382f, #1e7059); color: #fff; box-shadow: 0 18rpx 38rpx rgba(28, 88, 70, .18); }
+  .bank-card { margin-bottom: 24rpx; padding: 32rpx; border-radius: 28rpx; background: radial-gradient(circle at 88% 16%, rgba(255,214,105,.6), rgba(255,214,105,0) 34%), linear-gradient(135deg, #1c3955, #1e7059); color: #fff; box-shadow: 0 18rpx 38rpx rgba(28, 88, 70, .18); }
   .bank-head { display: flex; justify-content: space-between; align-items: center; }
   .bank-name { font-size: 32rpx; font-weight: 900; }
   .tag { padding: 6rpx 16rpx; border-radius: 999rpx; background: rgba(255,255,255,.16); color: #ffe39a; font-size: 22rpx; }

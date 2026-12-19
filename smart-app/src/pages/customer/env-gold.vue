@@ -1,14 +1,15 @@
 <template>
-  <view class="page">
-    <view class="glow glow-left"></view>
-    <view class="glow glow-right"></view>
-    <view class="asset-card">
-      <view class="asset-head">
-        <text class="asset-label">当前账户环保金</text>
-        <text class="detail-link" @click="goDetail">明细 ></text>
+  <view class="eco-page wallet">
+    <view class="asset-card eco-card">
+      <view class="vault">
+        <image class="coins" src="/static/images/eco/coin.png" mode="aspectFit" />
+        <view class="asset-head">
+          <text class="asset-label">环保金余额</text>
+          <text class="detail-link" @click="goDetail">查看明细 ›</text>
+        </view>
+        <view class="balance-row"><text class="balance">{{ totalBalance }}</text></view>
+        <text class="rate-text">1 环保金 = 1 元</text>
       </view>
-      <view class="balance-row"><text class="balance">{{ totalBalance }}</text></view>
-      <text class="rate-text">1环保金=1元人民币</text>
       <view class="asset-split">
         <view><text>可提现</text><text class="split-amount">{{ balance }}</text></view>
         <view><text>暂不可提现</text><text class="split-amount">{{ lockedAmount }}</text></view>
@@ -26,18 +27,18 @@
       </view>
     </view>
 
-    <view class="form-card">
+    <view class="eco-card form-card">
       <view class="form-head">
         <view class="field-label">兑换金额</view>
         <text class="rule-link" @click="showWithdrawRules">提现规则</text>
       </view>
       <view class="amount-input-row">
-        <input v-model="amount" class="amount-input" type="digit" placeholder="填写想要兑换提现的金额" @input="onAmountInput" />
+        <input v-model="amount" class="amount-input" type="digit" placeholder="输入兑换金额" @input="onAmountInput" />
         <text class="all-btn" @click="fillAll">全部兑换</text>
       </view>
     </view>
 
-    <button class="submit-btn" :class="{ enabled: canSubmit }" :disabled="!canSubmit" :loading="submitting" @click="submitExchange">{{ submitting ? '提交中' : '确认兑换' }}</button>
+    <button class="eco-primary submit-btn" :disabled="!canSubmit" :loading="submitting" @click="submitExchange">{{ submitting ? '提交中' : '确认兑换' }}</button>
 
     <view v-if="rulesVisible" class="rule-mask" @click="rulesVisible = false">
       <view class="rule-panel" @click.stop>
@@ -48,7 +49,7 @@
             <text class="rule-text">{{ rule }}</text>
           </view>
         </view>
-        <button class="rule-confirm" @click="rulesVisible = false">知道了</button>
+        <button class="eco-primary rule-confirm" @click="rulesVisible = false">知道了</button>
       </view>
     </view>
   </view>
@@ -297,43 +298,39 @@
   }
 </script>
 
-<style>
-  .page { position: relative; min-height: 100vh; overflow: hidden; background: linear-gradient(180deg, #eef8f4 0%, #fff6df 52%, #f5f1e8 100%); padding: 26rpx; box-sizing: border-box; }
-  .glow { position: absolute; width: 300rpx; height: 300rpx; border-radius: 50%; filter: blur(6rpx); opacity: .42; pointer-events: none; }
-  .glow-left { left: -140rpx; top: 70rpx; background: #85d8b6; }
-  .glow-right { right: -120rpx; top: 220rpx; background: #ffd46b; }
-  .asset-card { position: relative; padding: 38rpx 34rpx; border-radius: 34rpx; background: radial-gradient(circle at 88% 10%, rgba(255, 214, 105, .72), rgba(255, 214, 105, 0) 38%), linear-gradient(135deg, #17382f, #1f6d58); box-shadow: 0 18rpx 42rpx rgba(33, 88, 71, .22); }
-  .asset-head { display: flex; justify-content: space-between; align-items: center; }
-  .asset-label { color: rgba(255,255,255,.76); font-size: 26rpx; }
-  .detail-link { color: #ffe18b; font-size: 26rpx; font-weight: 800; }
-  .balance-row { margin-top: 22rpx; color: #fff; }
-  .balance { font-size: 86rpx; font-weight: 900; letter-spacing: -2rpx; }
-  .rate-text { display: inline-block; margin-top: 14rpx; padding: 10rpx 18rpx; border-radius: 999rpx; background: rgba(255,255,255,.14); color: #ffe9a6; font-size: 24rpx; }
-  .asset-split { margin-top: 26rpx; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16rpx; }
-  .asset-split view { padding: 18rpx; border-radius: 18rpx; background: rgba(255, 255, 255, .58); display: grid; gap: 8rpx; }
-  .asset-split text { color: #5f746b; font-size: 23rpx; }
-  .asset-split .split-amount { color: #17382f; font-size: 32rpx; font-weight: 900; }
-  .lock-tip { margin-top: 16rpx; display: block; color: #ffe9a6; font-size: 23rpx; }
-  .pending-receipt { margin-top: 24rpx; padding: 20rpx 22rpx; border-radius: 22rpx; background: rgba(255, 225, 139, .92); display: flex; align-items: center; justify-content: space-between; box-shadow: 0 12rpx 28rpx rgba(0, 0, 0, .12); }
-  .pending-title { display: block; color: #17382f; font-size: 26rpx; font-weight: 900; }
-  .pending-sub { display: block; margin-top: 6rpx; color: #5f4b13; font-size: 23rpx; }
-  .pending-btn { padding: 12rpx 20rpx; border-radius: 999rpx; background: #17382f; color: #ffe18b; font-size: 24rpx; font-weight: 900; }
-  .form-card { position: relative; margin-top: 28rpx; padding: 34rpx 28rpx; border-radius: 28rpx; background: rgba(255,255,255,.94); box-shadow: 0 12rpx 32rpx rgba(70, 70, 45, .08); }
-  .form-head { display: flex; align-items: center; justify-content: space-between; gap: 18rpx; }
-  .field-label { color: #29251b; font-size: 28rpx; font-weight: 800; }
-  .rule-link { flex-shrink: 0; padding: 8rpx 18rpx; border-radius: 999rpx; background: #eef8f4; color: #0b8b67; font-size: 24rpx; font-weight: 900; }
-  .amount-input-row { margin-top: 18rpx; min-height: 92rpx; padding: 0 22rpx; border-radius: 18rpx; background: #f8f5eb; display: flex; align-items: center; }
-  .amount-input { flex: 1; color: #2b2b25; font-size: 28rpx; }
-  .all-btn { padding-left: 18rpx; color: #0b8b67; font-size: 26rpx; font-weight: 800; }
-  .submit-btn { margin-top: 46rpx; height: 92rpx; line-height: 92rpx; border-radius: 999rpx; background: #d8d2c5; color: #fff; font-size: 31rpx; font-weight: 900; }
-  .submit-btn.enabled { background: linear-gradient(135deg, #ffc845, #e58a16); box-shadow: 0 14rpx 28rpx rgba(214, 142, 0, .28); }
+<style scoped>
+  .wallet { background: linear-gradient(#fff5d6, #f8f7f1 580rpx); padding: 26rpx var(--eco-gutter) calc(58rpx + env(safe-area-inset-bottom)); }
+  .asset-card { padding: 0 30rpx 30rpx; }
+  .vault { position: relative; margin: 0 -30rpx; padding: 26rpx 34rpx 40rpx; background: linear-gradient(136deg, #ffeba4, #ffcf68); border-radius: 32rpx 32rpx 0 0; color: #493213; }
+  .vault::after { content: ''; position: absolute; bottom: -1px; left: 0; right: 0; height: 14rpx; background: radial-gradient(circle at 50% 100%, white 10rpx, transparent 11rpx) 0 0 / 30rpx 100% repeat-x; }
+  .asset-head, .form-head, .pending-receipt { display: flex; justify-content: space-between; align-items: center; }
+  .asset-label { font-size: 30rpx; font-weight: 600; }
+  .detail-link { color: #533812; font-size: 26rpx; padding: 10rpx 18rpx; background: #fff5cc; border-radius: 28rpx; }
+  .coins { position: absolute; width: 190rpx; height: 190rpx; bottom: 10rpx; right: 28rpx; }
+  .balance-row { margin: 14rpx 0 4rpx; line-height: 1.25; max-width: 67%; overflow-wrap: anywhere; }
+  .balance { font-size: 76rpx; font-weight: 700; }
+  .rate-text { color: #745124; font-size: 24rpx; }
+  .asset-split { margin: 32rpx 0 22rpx; border-bottom: 1px dashed #e0e1d6; padding-bottom: 26rpx; text-align: center; display: flex; }
+  .asset-split view { flex: 1; display: flex; flex-direction: column; gap: 2rpx; min-width: 0; font-size: 25rpx; color: #616958; }
+  .split-amount { color: #243f39; font-size: 34rpx; font-weight: 650; overflow-wrap: anywhere; }
+  .lock-tip { display: block; margin-top: 10rpx; color: #616958; font-size: 24rpx; }
+  .pending-receipt { margin-top: 24rpx; padding: 20rpx; border-radius: 24rpx; background: #fff5c5; color: var(--eco-ink); }
+  .pending-title { font-size: 29rpx; font-weight: 600; }
+  .pending-sub { display: block; margin-top: 4rpx; font-size: 24rpx; }
+  .pending-btn { border-radius: 44rpx; padding: 12rpx 22rpx; background: var(--eco-accent); color: white; font-size: 26rpx; }
+  .form-card { padding: 30rpx; margin-top: 24rpx; }
+  .field-label { font-size: 31rpx; font-weight: 650; }
+  .rule-link, .all-btn { color: var(--eco-accent); font-weight: 600; font-size: 26rpx; }
+  .amount-input-row { margin-top: 24rpx; padding: 0 24rpx; display: flex; align-items: center; background: var(--eco-canvas); border-radius: 22rpx; }
+  .amount-input { height: 116rpx; font-size: 38rpx; flex: 1; min-width: 0; }
+  .submit-btn { margin-top: 48rpx; }
   .rule-mask { position: fixed; left: 0; right: 0; top: 0; bottom: 0; z-index: 20; padding: 40rpx; background: rgba(17, 29, 23, .48); display: flex; align-items: center; justify-content: center; box-sizing: border-box; }
-  .rule-panel { width: 100%; max-height: 78vh; padding: 36rpx 30rpx 30rpx; border-radius: 30rpx; background: #fff; box-shadow: 0 24rpx 70rpx rgba(0, 0, 0, .2); box-sizing: border-box; }
-  .rule-title { color: #172a20; font-size: 34rpx; font-weight: 900; text-align: center; }
+  .rule-panel { width: 100%; max-height: 78vh; overflow-y: auto; padding: 36rpx 30rpx 30rpx; border-radius: 30rpx; background: #fff; box-shadow: 0 24rpx 70rpx rgba(0, 0, 0, .2); box-sizing: border-box; }
+  .rule-title { color: #172a20; font-size: 34rpx; font-weight: 650; text-align: center; }
   .rule-list { margin-top: 30rpx; }
   .rule-item { display: flex; align-items: flex-start; padding: 18rpx 0; border-bottom: 2rpx solid #f0f4ef; }
   .rule-item:last-child { border-bottom: none; }
-  .rule-index { width: 44rpx; flex-shrink: 0; color: #0b8b67; font-size: 27rpx; font-weight: 900; line-height: 40rpx; }
+  .rule-index { width: 44rpx; flex-shrink: 0; color: #1275c3; font-size: 27rpx; font-weight: 650; line-height: 40rpx; }
   .rule-text { flex: 1; color: #39433c; font-size: 27rpx; line-height: 40rpx; }
-  .rule-confirm { margin-top: 30rpx; width: 100%; height: 86rpx; line-height: 86rpx; border-radius: 999rpx; background: linear-gradient(135deg, #18c879, #0fab60); color: #fff; font-size: 30rpx; font-weight: 900; }
+  .rule-confirm { margin-top: 30rpx; }
 </style>

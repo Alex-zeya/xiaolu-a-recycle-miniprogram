@@ -1,42 +1,73 @@
 <template>
-  <view class="container">
-    <view class="tab-row">
-      <view class="tab-item" :class="{ active: activeTab === 'device' }" @click="switchTab('device')">回收机</view>
-      <view class="tab-item" :class="{ active: activeTab === 'dropoff' }" @click="switchTab('dropoff')">交投点</view>
-    </view>
-    <view class="device-list" v-if="devices.length > 0">
-        <view class="device-item" v-for="d in devices" :key="(d.siteType || 'DEVICE') + '-' + d.deviceId">
-          <view class="device-icon">
-          <text class="icon-text">{{ (d.siteTypeName || '机').slice(0, 1) }}</text>
+  <view class="eco-page nearby">
+    <view class="finder">
+      <view class="eco-tabs">
+        <image class="map" src="/static/images/eco/map.png" mode="aspectFit" />
+        <view class="eco-tab" :class="{ 'is-selected': activeTab === 'device' }" @tap="switchTab('device')">回收机</view>
+        <view class="eco-tab" :class="{ 'is-selected': activeTab === 'dropoff' }" @tap="switchTab('dropoff')">交投点</view>
+      </view>
+      <view class="tools">
+        <view class="search">
+          <uni-icons type="search" size="19" color="#4a6b8a" />
+          <input v-model="query" class="query" placeholder="搜索名称、地址或编号" placeholder-style="color:#5e7891" confirm-type="search" maxlength="64" />
+          <view v-if="query" class="clear" aria-label="清空搜索" role="button" @tap="query = ''">
+            <uni-icons type="clear" size="17" color="#7290aa" />
+          </view>
         </view>
-        <view class="device-info">
-          <text class="device-name">{{ displayDeviceName(d) }}</text>
-          <text class="device-address">{{ d.address || '地址待更新' }}</text>
-        </view>
-        <view class="device-status">
-          <text class="distance">{{ formatDistance(d.distanceMeters) }}</text>
-          <button class="detail-btn" @click="goDetail(d)">详情</button>
-        </view>
+        <button class="frequent" :class="{ selected: onlyFavorites }" @tap="onlyFavorites = !onlyFavorites">
+          <uni-icons :type="onlyFavorites ? 'star-filled' : 'star'" size="17" :color="onlyFavorites ? '#ffdc70' : '#15629a'" />常用
+        </button>
       </view>
     </view>
-
-    <view class="empty" v-else>
-      <text>暂无{{ activeTab === 'device' ? '回收机' : '交投点' }}</text>
+    <view v-if="loading" class="eco-empty">正在查找回收点…</view>
+    <view v-else-if="error" class="eco-empty" @tap="loadDevices">{{ error }}<text class="eco-retry">重试</text></view>
+    <view v-else-if="results.length" class="stations">
+      <view v-for="d in results" :key="d.deviceId" class="row"><eco-station :point="d" :favorite="isFavorite(d)" @select="goDetail" /></view>
     </view>
+    <view v-else-if="devices.length" class="eco-empty">
+      <image class="eco-empty-art finder-art" src="/static/images/eco/snow-finder.png" mode="aspectFit" />
+      <text v-if="keyword">没有找到匹配的{{ activeTab === 'device' ? '回收机' : '交投点' }}</text>
+      <text v-else>还没有常用{{ activeTab === 'device' ? '回收机' : '交投点' }}，可在详情页设为常用</text>
+      <text class="eco-retry" @tap="resetSearch">查看全部</text>
+    </view>
+    <view v-else class="eco-empty"><image class="eco-empty-art finder-art" src="/static/images/eco/snow-finder.png" mode="aspectFit" />暂无{{ activeTab === 'device' ? '回收机' : '交投点' }}</view>
   </view>
 </template>
 
 <script setup>
-  import { ref } from 'vue';
+  /* global uni, wx */
+  import { computed, ref } from 'vue';
   import { onLoad, onShow } from '@dcloudio/uni-app';
   import { customerApi } from '@/api/business/xhg/customer-api';
 
+  import { useFavoriteSites } from '@/lib/favorite-sites';
+  import EcoStation from '@/components/eco-station/index.vue';
+
+  const loading = ref(true);
+  const error = ref('');
+  let requestId = 0;
   const devices = ref([]);
   const longitude = ref(null);
   const latitude = ref(null);
   const activeTab = ref('device');
+  const { isFavorite } = useFavoriteSites();
+  const query = ref('');
+  const onlyFavorites = ref(false);
+  const normalize = (value) => String(value ?? '').toLowerCase().replace(/\s+/g, '');
+  const keyword = computed(() => normalize(query.value));
+  const results = computed(() => devices.value.filter((point) => {
+    if (onlyFavorites.value && !isFavorite(point)) return false;
+    return !keyword.value || [point.deviceName, point.communityName, point.address, point.siteCode, point.deviceCode]
+      .some((field) => normalize(field).includes(keyword.value));
+  }));
+
+  function resetSearch() {
+    query.value = '';
+    onlyFavorites.value = false;
+  }
 
   onLoad((options) => {
+    activeTab.value = options.tab === 'dropoff' ? 'dropoff' : 'device';
     longitude.value = options.longitude || null;
     latitude.value = options.latitude || null;
   });
@@ -46,23 +77,24 @@
   });
 
   async function loadDevices() {
+    const id = ++requestId;
+    loading.value = true;
+    error.value = '';
     try {
       if (!longitude.value || !latitude.value) {
         await ensureLocation();
       }
-      if (!longitude.value || !latitude.value) { uni.showToast({ icon: 'none', title: '请开启位置权限' }); return; }
+      if (!longitude.value || !latitude.value) { if (id === requestId) error.value = '请开启位置权限'; return; }
       const res = await customerApi.nearbyDevices({ longitude: longitude.value, latitude: latitude.value, siteType: activeTab.value === 'device' ? 'DEVICE' : 'DROP_OFF_POINT' });
-      devices.value = res.data || [];
+      if (id === requestId) devices.value = res.data || [];
     } catch (e) {
-      uni.showToast({ icon: 'none', title: '加载失败' });
+      if (id === requestId) error.value = '暂时无法加载回收点';
+    } finally {
+      if (id === requestId) loading.value = false;
     }
   }
 
   function switchTab(tab) { if (activeTab.value === tab) return; activeTab.value = tab; loadDevices(); }
-
-  function displayDeviceName(item) {
-    return item?.deviceName || item?.communityName || item?.siteCode || item?.deviceCode || '回收机';
-  }
 
   function ensureLocation() {
     return new Promise((resolve) => {
@@ -96,27 +128,25 @@
     });
   }
   function goDetail(d) { uni.navigateTo({ url: `/pages/customer/device-detail?deviceId=${d.deviceId}&siteType=${d.siteType || 'DEVICE'}&longitude=${longitude.value}&latitude=${latitude.value}` }); }
-  function formatDistance(meters) { if (!meters || meters >= 99999999) return '距离未知'; return meters >= 1000 ? (meters / 1000).toFixed(1) + 'km' : Math.round(meters) + 'm'; }
 </script>
 
-<style>
-  .container { min-height: 100vh; background: #f5f5f5; }
-  .tab-row { display: flex; margin: 20rpx 20rpx 12rpx; padding: 8rpx; border-radius: 24rpx; background: rgba(255,255,255,.96); box-shadow: 0 12rpx 30rpx rgba(74, 90, 68, .08); }
-  .tab-item { flex: 1; text-align: center; padding: 20rpx 0; border-radius: 18rpx; font-size: 26rpx; font-weight: 800; color: #738074; }
-  .tab-item.active { color: #fff; font-weight: 900; background: #3a9a62; box-shadow: 0 8rpx 18rpx rgba(58, 154, 98, .18); }
-  .device-item { background: linear-gradient(180deg, #ffffff 0%, #fbfdfb 100%); margin: 12rpx 20rpx; border-radius: 24rpx; padding: 26rpx; display: flex; align-items: center; border: 2rpx solid rgba(24, 200, 121, .10); box-shadow: 0 16rpx 36rpx rgba(38, 92, 62, .16); }
-  .device-icon { width: 80rpx; height: 80rpx; background: #07c160; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 20rpx; }
-  .icon-text { font-size: 36rpx; color: #fff; }
-  .device-info { flex: 1; display: flex; flex-direction: column; }
-  .device-name { font-size: 28rpx; color: #333; font-weight: 500; }
-  .site-tag { display: inline-block; margin-right: 10rpx; padding: 2rpx 10rpx; border-radius: 14rpx; background: #e4f1e8; color: #07c160; font-size: 20rpx; vertical-align: middle; }
-  .device-address { font-size: 24rpx; color: #999; margin-top: 6rpx; }
-  .device-status { display: flex; flex-direction: column; align-items: flex-end; }
-  .status-dot { width: 14rpx; height: 14rpx; border-radius: 50%; margin-right: 8rpx; }
-  .status-dot.online { background: #07c160; }
-  .status-dot.offline { background: #ccc; }
-  .status-text { font-size: 24rpx; color: #999; }
-  .distance { font-size: 24rpx; color: #07c160; margin-bottom: 10rpx; }
-  .detail-btn { margin: 0; padding: 0 18rpx; height: 48rpx; line-height: 48rpx; font-size: 24rpx; color: #fff; background: #07c160; border-radius: 24rpx; }
-  .empty { display: flex; justify-content: center; align-items: center; height: 400rpx; color: #999; font-size: 30rpx; }
+<style scoped>
+  .finder-art { width: 272rpx; height: 272rpx; margin-bottom: 32rpx; }
+  .nearby { padding-bottom: 48rpx; background: #f3f7fb; }
+  .finder { position: sticky; top: var(--window-top, 0px); z-index: 2; background: linear-gradient(#d7efff 44%, #f3f7fb); padding: 0 28rpx 12rpx; }
+  .eco-tabs { position: relative; padding: 34rpx 0; gap: 20rpx; }
+  .tools, .search, .clear, .frequent { display: flex; align-items: center; }
+  .tools { gap: 16rpx; }
+  .search, .frequent { height: 88rpx; background: white; border: 1px solid #dae9f7; box-sizing: border-box; border-radius: 24rpx; }
+  .search { flex: 1; min-width: 0; padding-left: 24rpx; }
+  .query { flex: 1; min-width: 0; margin-left: 12rpx; height: 84rpx; font-size: 26rpx; color: var(--eco-ink); }
+  .clear { width: 82rpx; height: 86rpx; justify-content: center; }
+  .frequent { margin: 0; padding: 0 22rpx; gap: 8rpx; font-weight: 600; font-size: 26rpx; color: #15629a; }
+  .frequent.selected { background: #115d9b; border-color: #115d9b; color: #fff; }
+  .map { position: absolute; width: 186rpx; height: 158rpx; right: 8rpx; top: 0; }
+  .eco-tab { width: 188rpx; text-align: center; border-radius: 46rpx; font-weight: 600; background: #fff; color: #245f94; }
+  .eco-tab.is-selected { background: #1275c3; color: white; }
+  .eco-tab.is-selected::after { display: none; }
+  .stations { padding: 10rpx 28rpx; }
+  .row { padding: 0 26rpx; background: white; border-radius: 24rpx; margin-bottom: 18rpx; }
 </style>

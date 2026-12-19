@@ -1,0 +1,80 @@
+/* 只在用户端页面生效。自定义导航栏与次级页面使用相同的文字与间距。 */
+.eco-page {
+  --eco-ink: #142f49;
+  --eco-body: #405b73;
+  --eco-muted: #576f83;
+  --eco-line: #e6eef5;
+  --eco-accent: #106eb7;
+  --eco-green: #087b5e;
+  --eco-tint: #e4f3ff;
+  --eco-canvas: #f3f7fb;
+  --eco-gutter: 30rpx;
+  --eco-radius: 30rpx;
+  box-sizing: border-box;
+  min-height: calc(100vh - var(--window-top, 0px) - var(--window-bottom, 0px));
+  color: var(--eco-ink);
+  background-color: var(--eco-canvas);
+  font: 28rpx/1.5 -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  overflow-wrap: break-word;
+  font-variant-numeric: tabular-nums;
+  button::after { border: 0; }
+  button, .eco-press { transition: transform .16s ease, opacity .16s ease; }
+  button:active, .eco-press:active { opacity: .84; transform: scale(.982); }
+  .eco-primary {
+    background: var(--eco-accent);
+    color: white;
+    border-radius: 52rpx;
+    height: 96rpx;
+    line-height: 96rpx;
+    font-weight: 600;
+    font-size: 32rpx;
+  }
+  .eco-primary[disabled] { background: #e2ebf4; color: #5d7185; }
+  .eco-dashes {
+    height: 8rpx;
+    background: repeating-linear-gradient(115deg, #49a7ed 0, #49a7ed 28rpx, #fff 28rpx, #fff 42rpx, #ffc35e 42rpx, #ffc35e 70rpx, #fff 70rpx, #fff 84rpx);
+  }
+}
+.eco-chevron {
+  flex-shrink: 0;
+  display: inline-block;
+  width: 12rpx;
+  height: 12rpx;
+  border-top: 3rpx solid currentColor;
+  border-right: 3rpx solid currentColor;
+  transform: rotate(45deg);
+  margin: 0 4rpx 0 8rpx;
+}
+.eco-title { font-weight: 700; font-size: 36rpx; line-height: 1.4; }
+.eco-empty {
+  padding: 80rpx 24rpx;
+  color: var(--eco-muted);
+  text-align: center;
+  font-size: 28rpx;
+}
+.eco-empty-art { width: 180rpx; height: 180rpx; margin: 0 auto 22rpx; display: block; }
+.eco-retry { display: block; color: var(--eco-accent); font-weight: 600; padding: 22rpx; }
+.eco-card { background-color: white; border-radius: var(--eco-radius); }
+.eco-tabs { display: flex; align-items: center; gap: 40rpx; }
+.eco-tab {
+  position: relative;
+  font-size: 28rpx;
+  line-height: 88rpx;
+  color: var(--eco-muted);
+  white-space: nowrap;
+  &.is-selected {
+    color: var(--eco-accent);
+    font-weight: 650;
+    &::after {
+      content: '';
+      position: absolute;
+      bottom: 4rpx;
+      left: 50%;
+      width: 42rpx;
+      height: 7rpx;
+      transform: translateX(-50%);
+      background: #288bdd;
+      border-radius: 10rpx;
+    }
+  }
+}

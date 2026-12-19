@@ -1,8 +1,14 @@
 <template>
-  <view class="page">
+  <view class="eco-page page">
     <view class="top-card">
-      <view class="month-pill" @click="showMonthFilter = true">{{ month || '全部月份' }} ⌄</view>
-      <view class="overview-title">收支概览</view>
+      <view class="report-heading">
+        <view class="overview-title">收支概览</view>
+        <view class="month-pill" @click="showMonthFilter = true">{{ month || '全部月份' }} ⌄</view>
+      </view>
+      <view class="proportions" aria-hidden="true">
+        <view class="earned" :style="{ width: incomeShare }"></view>
+        <view class="spent" :style="{ width: expenseShare }"></view>
+      </view>
       <view class="summary-grid">
         <view><text>收入</text><text class="income">+{{ money(totalIncome) }}</text></view>
         <view><text>支出</text><text class="expense">-{{ money(totalExpense) }}</text></view>
@@ -44,6 +50,10 @@
     return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}`;
   });
   const netAmount = computed(() => Number(totalIncome.value || 0) - Number(totalExpense.value || 0));
+  // 比例条仅用于展示，空账期保留中性底色。
+  const activity = computed(() => Math.abs(Number(totalIncome.value)) + Math.abs(Number(totalExpense.value)));
+  const incomeShare = computed(() => (activity.value ? Math.abs(Number(totalIncome.value)) / activity.value * 100 : 0) + '%');
+  const expenseShare = computed(() => (activity.value ? Math.abs(Number(totalExpense.value)) / activity.value * 100 : 0) + '%');
   const decoratedGroups = computed(() => groups.value.map((group) => ({ ...group, title: groupTitle(group) })));
   function token() { return uni.getStorageSync('customer_token'); }
   function money(v) { return Number(v || 0).toFixed(2); }
@@ -71,29 +81,33 @@
   function goDetail(category) { uni.navigateTo({ url: `/pages/customer/env-gold-detail?category=${category}&month=${month.value || ''}` }); }
 </script>
 
-<style>
-  .page { min-height: 100vh; background: radial-gradient(circle at 18% 8%, rgba(133,216,182,.45), transparent 30%), linear-gradient(180deg, #fff8df, #f5f2ea 56%, #edf8f3); padding: 24rpx; box-sizing: border-box; }
-  .top-card { padding: 32rpx; border-radius: 30rpx; background: linear-gradient(135deg, #182f29, #6a5120); color: #fff; box-shadow: 0 18rpx 38rpx rgba(37, 62, 51, .2); }
-  .month-pill { display: inline-block; padding: 12rpx 22rpx; border-radius: 999rpx; background: rgba(255,255,255,.14); color: #ffdc68; font-size: 25rpx; }
-  .overview-title { margin-top: 28rpx; color: #fff; font-size: 42rpx; font-weight: 900; }
-  .summary-grid { margin-top: 24rpx; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14rpx; }
-  .summary-grid view { padding: 18rpx 14rpx; border-radius: 18rpx; background: rgba(255, 255, 255, .16); display: grid; gap: 10rpx; }
-  .summary-grid text:first-child { color: rgba(255,255,255,.76); font-size: 23rpx; }
-  .summary-grid text:last-child { font-size: 29rpx; font-weight: 900; }
-  .group-card { margin-top: 22rpx; padding: 28rpx; border-radius: 26rpx; background: rgba(255,255,255,.96); box-shadow: 0 12rpx 28rpx rgba(93, 76, 30, .07); }
-  .group-head { display: flex; justify-content: space-between; gap: 20rpx; color: #262217; font-size: 30rpx; font-weight: 900; }
+<style scoped>
+  .page { background: linear-gradient(#e2f5ea,#f5f7f3 470rpx); padding: 16rpx 30rpx 48rpx; }
+  .top-card { padding: 22rpx 6rpx 34rpx; }
+  .report-heading { display: flex; align-items: center; justify-content: space-between; }
+  .month-pill { padding: 16rpx 22rpx; border-radius: 44rpx; background: white; color: #235747; font-size: 26rpx; }
+  .overview-title { font-size: 44rpx; font-weight: 700; }
+  .proportions { height: 40rpx; display: flex; border-radius: 10rpx; overflow: hidden; margin: 40rpx 0 26rpx; background: #dfe9e1; }
+  .earned { background: #05815e; }
+  .spent { background: #ffb054; }
+  .summary-grid { display: flex; gap: 14rpx; }
+  .summary-grid view { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4rpx; }
+  .summary-grid text:first-child { color: var(--eco-body); font-size: 26rpx; }
+  .summary-grid text:last-child { font-size: 34rpx; font-weight: 700; overflow-wrap: anywhere; }
+  .group-card { margin-top: 20rpx; padding: 30rpx; border-radius: 26rpx; background: white; }
+  .group-head { display: flex; justify-content: space-between; gap: 20rpx; color: var(--eco-ink); font-size: 30rpx; font-weight: 650; }
   .group-head text:first-child { flex: 1; }
   .amount-pair { display: flex; flex-direction: column; align-items: flex-end; gap: 4rpx; flex-shrink: 0; }
-  .income { color: #0aa46a; }
-  .expense { color: #e48800; }
-  .item-row { margin-top: 20rpx; display: flex; justify-content: space-between; color: #756b56; font-size: 25rpx; }
-  .detail-link { margin-top: 24rpx; padding-top: 20rpx; border-top: 2rpx dashed #efe2bf; color: #0b8b67; font-size: 25rpx; font-weight: 800; text-align: right; }
-  .mask { position: fixed; inset: 0; background: rgba(0,0,0,.35); display: flex; align-items: flex-end; z-index: 10; }
-  .sheet { width: 100%; padding: 30rpx; border-radius: 34rpx 34rpx 0 0; background: #fff; box-sizing: border-box; }
-  .sheet-head { display: flex; justify-content: space-between; color: #29251b; font-size: 32rpx; font-weight: 900; }
-  .close { color: #9b917c; font-size: 42rpx; }
-  .month-actions { margin-top: 28rpx; display: grid; gap: 18rpx; }
-  .month-btn { padding: 22rpx 0; border-radius: 18rpx; background: #f5f1e7; color: #6b604a; text-align: center; font-size: 27rpx; }
-  .month-btn.active { background: #f2ae1c; color: #fff; font-weight: 900; }
-  .pick-month { color: #17382f; font-weight: 800; }
+  .income { color: var(--eco-green); }
+  .expense { color: #b86213; }
+  .item-row { margin-top: 20rpx; display: flex; justify-content: space-between; color: var(--eco-body); font-size: 25rpx; }
+  .detail-link { margin-top: 24rpx; padding-top: 20rpx; border-top: 2rpx dashed var(--eco-line); color: var(--eco-accent); font-size: 25rpx; font-weight: 600; text-align: right; }
+  .mask { position: fixed; top: 0; left: 0; bottom: 0; right: 0; background: rgba(0,0,0,.35); display: flex; align-items: flex-end; z-index: 10; }
+  .sheet { width: 100%; padding: 30rpx 30rpx calc(30rpx + env(safe-area-inset-bottom)); border-radius: 34rpx 34rpx 0 0; background: #fff; box-sizing: border-box; }
+  .sheet-head { display: flex; justify-content: space-between; color: var(--eco-ink); font-size: 32rpx; font-weight: 650; }
+  .close { color: var(--eco-muted); font-size: 42rpx; }
+  .month-actions { margin-top: 28rpx; display: flex; flex-direction: column; gap: 18rpx; }
+  .month-btn { padding: 22rpx 0; border-radius: 18rpx; background: var(--eco-canvas); color: var(--eco-body); text-align: center; font-size: 27rpx; }
+  .month-btn.active { background: var(--eco-accent); color: #fff; font-weight: 650; }
+  .pick-month { color: #1c3955; font-weight: 600; }
 </style>

@@ -1,11 +1,11 @@
 <template>
-  <view class="page">
+  <view class="eco-page page">
     <view class="list">
-      <view class="row editable" @click="goAvatar">
+      <view class="row editable profile" @click="goAvatar">
         <text class="label">头像</text>
         <view class="right">
           <image v-if="profile.headImageUrl" class="avatar" :src="profile.headImageUrl" mode="aspectFill" />
-          <text v-else class="avatar avatar-placeholder">{{ avatarText }}</text>
+          <view v-else class="avatar"><eco-mascot portrait /></view>
           <text class="arrow">></text>
         </view>
       </view>
@@ -22,8 +22,8 @@
       <view class="row gender-row">
         <text class="label">性别</text>
         <view class="gender-options">
-          <view class="gender" @click="saveGender(1)"><view class="radio" :class="{ active: profile.gender === 1 }"></view><text>男</text></view>
-          <view class="gender" @click="saveGender(2)"><view class="radio" :class="{ active: profile.gender === 2 }"></view><text>女</text></view>
+          <view class="gender" @click="saveGender(1)"><view class="radio" :class="{ active: profile.gender === 1 }" /><text>男</text></view>
+          <view class="gender" @click="saveGender(2)"><view class="radio" :class="{ active: profile.gender === 2 }" /><text>女</text></view>
         </view>
       </view>
       <view class="row">
@@ -35,12 +35,13 @@
 </template>
 
 <script setup>
-  import { computed, ref } from 'vue';
+  /* global uni */
+  import EcoMascot from '@/components/eco-mascot/index.vue';
+  import { ref } from 'vue';
   import { onShow } from '@dcloudio/uni-app';
   import { customerApi } from '@/api/business/xhg/customer-api';
 
   const profile = ref({});
-  const avatarText = computed(() => (profile.value.nickName || profile.value.phone || '我').slice(0, 1));
 
   function token() {
     return uni.getStorageSync('customer_token');
@@ -75,21 +76,23 @@
   onShow(loadProfile);
 </script>
 
-<style>
-  .page { min-height: 100vh; background: #f6f6f6; padding: 24rpx; box-sizing: border-box; }
+<style scoped>
+  .page { background: var(--eco-canvas); padding: 24rpx; box-sizing: border-box; }
+  .row.profile { background: linear-gradient(112deg,#dcf0ff,#eff8ff); min-height: 220rpx; }
+  .profile .label { font-size: 34rpx; }
+  .profile .arrow { color: #5a7994; }
   .list { background: #fff; border-radius: 20rpx; overflow: hidden; }
-  .row { min-height: 104rpx; padding: 0 28rpx; display: flex; align-items: center; justify-content: space-between; border-bottom: 2rpx solid #f3f3f3; }
+  .row { min-height: 116rpx; padding: 0 28rpx; display: flex; align-items: center; justify-content: space-between; border-bottom: 2rpx solid var(--eco-line); }
   .row:last-child { border-bottom: none; }
-  .label { color: #222; font-size: 30rpx; font-weight: 500; }
-  .right { display: flex; align-items: center; gap: 16rpx; }
-  .value { color: #666; font-size: 28rpx; }
-  .placeholder { color: #b6b6b6; }
-  .placeholder.selected { color: #666; }
+  .label { color: var(--eco-ink); font-size: 30rpx; font-weight: 500; }
+  .right { text-align: right; max-width: 72%; display: flex; align-items: center; gap: 16rpx; }
+  .value { color: var(--eco-body); font-size: 28rpx; }
+  .placeholder { color: #99aaba; }
+  .placeholder.selected { color: var(--eco-body); }
   .arrow { color: #bbb; font-size: 32rpx; }
-  .avatar { width: 86rpx; height: 86rpx; border-radius: 50%; background: #f3f3f3; }
-  .avatar-placeholder { display: inline-flex; align-items: center; justify-content: center; background: #f2ae1c; color: #fff; font-size: 32rpx; font-weight: 900; }
+  .avatar { position: relative; overflow: hidden; width: 140rpx; height: 140rpx; border-radius: 48rpx; border: 6rpx solid white; background: var(--eco-line); }
   .gender-options { display: flex; align-items: center; gap: 42rpx; }
-  .gender { display: flex; align-items: center; gap: 12rpx; color: #333; font-size: 28rpx; }
+  .gender { min-height: 88rpx; display: flex; align-items: center; gap: 12rpx; color: var(--eco-ink); font-size: 28rpx; }
   .radio { width: 34rpx; height: 34rpx; border-radius: 50%; border: 3rpx solid #ccc; box-sizing: border-box; }
-  .radio.active { border: 10rpx solid #07c160; }
+  .radio.active { border: 10rpx solid var(--eco-accent); }
 </style>

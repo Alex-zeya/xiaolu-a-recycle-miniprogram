@@ -1,12 +1,12 @@
 <template>
-  <view class="page">
+  <view class="eco-page page">
     <view class="list">
       <view class="row" @click="callService">
-        <text class="label">联系客服</text>
+        <image class="icon" src="/static/images/eco/headset.png" /><text class="label">联系客服</text>
         <view class="right"><text>{{ setting.servicePhone }}</text><text class="arrow">></text></view>
       </view>
       <view class="row" @click="checkVersion">
-        <text class="label">当前版本号</text>
+        <view class="icon brand-mark"><eco-mascot portrait /></view><text class="label">当前版本号</text>
         <view class="right"><text>{{ setting.appVersion }}</text><text class="arrow">></text></view>
       </view>
     </view>
@@ -15,7 +15,13 @@
   </view>
 </template>
 
+<script>
+  export default { name: 'CustomerSettings' };
+</script>
+
 <script setup>
+  /* global uni */
+  import EcoMascot from '@/components/eco-mascot/index.vue';
   import { reactive } from 'vue';
   import { onShow } from '@dcloudio/uni-app';
   import { customerApi } from '@/api/business/xhg/customer-api';
@@ -71,14 +77,16 @@
   onShow(load);
 </script>
 
-<style>
-  .page { min-height: 100vh; background: #f6f3ea; padding: 24rpx 24rpx 190rpx; box-sizing: border-box; }
-  .list { overflow: hidden; border-radius: 24rpx; background: #fff; box-shadow: 0 10rpx 28rpx rgba(112, 86, 22, .07); }
-  .row { min-height: 108rpx; padding: 0 30rpx; display: flex; justify-content: space-between; align-items: center; border-bottom: 2rpx solid #f3ead8; }
+<style scoped>
+  .page { background: var(--eco-canvas); padding: 20rpx var(--eco-gutter) calc(190rpx + env(safe-area-inset-bottom)); box-sizing: border-box; }
+  .icon { width: 50rpx; height: 50rpx; margin-right: 18rpx; flex-shrink: 0; }
+  .brand-mark { position: relative; border-radius: 50%; overflow: hidden; }
+  .list { overflow: hidden; border-radius: 24rpx; background: #fff; }
+  .row { min-height: 124rpx; padding: 0 30rpx; display: flex; justify-content: space-between; align-items: center; border-bottom: 2rpx solid var(--eco-line); }
   .row:last-child { border-bottom: none; }
-  .label { color: #2c281f; font-size: 30rpx; font-weight: 700; }
-  .right { display: flex; align-items: center; gap: 14rpx; color: #7a705c; font-size: 28rpx; }
-  .arrow { color: #c7b47d; }
-  .service-tip { display: block; margin: 28rpx 8rpx; color: #9a8f78; font-size: 25rpx; }
-  .logout-btn { position: fixed; left: 28rpx; right: 28rpx; bottom: calc(34rpx + env(safe-area-inset-bottom)); background: #f2ae1c; color: #fff; border-radius: 46rpx; height: 92rpx; line-height: 92rpx; font-size: 31rpx; font-weight: 800; }
+  .label { margin-right: auto; flex-shrink: 0; color: var(--eco-ink); font-size: 30rpx; font-weight: 700; }
+  .right { min-width: 0; margin-left: 24rpx; display: flex; align-items: center; gap: 14rpx; color: var(--eco-body); font-size: 28rpx; }
+  .arrow { color: #99aaba; }
+  .service-tip { display: block; margin: 28rpx 8rpx; color: var(--eco-muted); font-size: 25rpx; }
+  .logout-btn { position: fixed; left: 28rpx; right: 28rpx; bottom: calc(34rpx + env(safe-area-inset-bottom)); background: white; color: #b34233; border-radius: 46rpx; height: 92rpx; line-height: 92rpx; font-size: 31rpx; font-weight: 600; }
 </style>
